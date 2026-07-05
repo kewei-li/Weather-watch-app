@@ -13,7 +13,7 @@ protocol LocationStoreProtocol: Sendable {
 struct LocationStore: LocationStoreProtocol {
     func fetchLocations(context: ModelContext) -> [SavedLocation] {
         let descriptor = FetchDescriptor<SavedLocation>(
-            predicate: #Predicate { !$0.isDeleted },
+            predicate: #Predicate { !$0.isTombstoned },
             sortBy: [SortDescriptor(\.sortOrder)]
         )
         return (try? context.fetch(descriptor)) ?? []
@@ -31,7 +31,7 @@ struct LocationStore: LocationStoreProtocol {
     }
 
     func deleteLocation(_ location: SavedLocation, context: ModelContext) {
-        location.isDeleted = true
+        location.isTombstoned = true
         location.deletedAt = Date()
         location.updatedAt = Date()
         try? context.save()

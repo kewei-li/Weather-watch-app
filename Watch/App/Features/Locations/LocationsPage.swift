@@ -11,25 +11,23 @@ struct LocationsPage: View {
     private let locationStore = LocationStore()
 
     var body: some View {
-        NavigationStack {
-            List {
-                ForEach(locations) { location in
-                    locationRow(location)
-                }
-                .onDelete(perform: deleteLocations)
-
-                addButton
+        List {
+            ForEach(locations) { location in
+                locationRow(location)
             }
-            .listStyle(.plain)
-            .navigationTitle("Locations")
-            .sheet(isPresented: $showAddLocation) {
-                AddLocationView { newLocation in
-                    do {
-                        try locationStore.addLocation(newLocation, context: modelContext)
-                        await onRefresh()
-                    } catch {
-                        // Location limit reached — handled in UI
-                    }
+            .onDelete(perform: deleteLocations)
+
+            addButton
+        }
+        .listStyle(.plain)
+        .navigationTitle("Locations")
+        .sheet(isPresented: $showAddLocation) {
+            AddLocationView { newLocation in
+                do {
+                    try locationStore.addLocation(newLocation, context: modelContext)
+                    await onRefresh()
+                } catch {
+                    // Location limit reached — handled in UI
                 }
             }
         }

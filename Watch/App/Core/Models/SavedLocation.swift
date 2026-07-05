@@ -12,7 +12,10 @@ final class SavedLocation {
     var isCurrentLocation: Bool
     var createdAt: Date
     var updatedAt: Date
-    var isDeleted: Bool
+    // Named to avoid SwiftData's reserved PersistentModel.isDeleted: a stored
+    // property called `isDeleted` persists writes but reads back the framework's
+    // context-deletion flag (always false), silently breaking tombstones.
+    var isTombstoned: Bool
     var deletedAt: Date?
 
     var displayName: String {
@@ -37,7 +40,7 @@ final class SavedLocation {
         self.isCurrentLocation = isCurrentLocation
         self.createdAt = Date()
         self.updatedAt = Date()
-        self.isDeleted = false
+        self.isTombstoned = false
         self.deletedAt = nil
     }
 }

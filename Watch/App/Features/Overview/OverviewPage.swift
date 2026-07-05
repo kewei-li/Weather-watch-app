@@ -3,20 +3,29 @@ import SwiftUI
 struct OverviewPage: View {
     let location: SavedLocation
     let weather: LocationWeather
+    var alerts: [WeatherAlert] = []
     @Environment(PreferencesManager.self) private var preferences
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                locationHeader
-                temperatureDisplay
-                conditionText
-                highLowRow
-                HairlineDivider()
-                miniHourlyStrip
+        ZStack(alignment: .topLeading) {
+            // F10 atmosphere layer: always below text/data, decorative only.
+            if preferences.weatherAnimationEnabled {
+                ParticleEngineView(state: weather.current.condition.particleState)
             }
-            .padding(.leading, Spacing.pageLeading)
-            .padding(.trailing, Spacing.sm)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
+                    AlertBannerView(alerts: alerts)
+                    locationHeader
+                    temperatureDisplay
+                    conditionText
+                    highLowRow
+                    HairlineDivider()
+                    miniHourlyStrip
+                }
+                .padding(.leading, Spacing.pageLeading)
+                .padding(.trailing, Spacing.sm)
+            }
         }
     }
 
@@ -32,7 +41,7 @@ struct OverviewPage: View {
             weather.current.temperatureCelsius,
             unit: preferences.temperatureUnit
         ))
-        .font(.system(size: 54, weight: .light))
+        .typeScale(.largeTitle)
         .monospacedDigit()
         .foregroundStyle(Palette.textPrimary)
         .accessibilityLabel("Current temperature \(UnitFormatter.shared.formatTemperature(weather.current.temperatureCelsius, unit: preferences.temperatureUnit))")

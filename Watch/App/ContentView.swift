@@ -7,10 +7,13 @@ struct ContentView: View {
     @State private var selectedLocationIndex = 0
     @State private var locations: [SavedLocation] = []
     @State private var weatherData: [UUID: LocationWeather] = [:]
+    @State private var alerts: [WeatherAlert] = []
+    @State private var selectedMapLayer: MapLayer = .radar
     @State private var isLoading = true
 
     private let weatherService = WeatherService()
     private let locationStore = LocationStore()
+    private let alertService = MockAlertService()
 
     var currentLocation: SavedLocation? {
         guard !locations.isEmpty, selectedLocationIndex < locations.count else { return nil }
@@ -23,35 +26,37 @@ struct ContentView: View {
     }
 
     var body: some View {
-        TabView {
-            overviewPage
-                .containerRelativeFrame(.vertical)
-                .accessibilityLabel("Overview")
+        NavigationStack {
+            TabView {
+                overviewPage
+                    .containerRelativeFrame(.vertical)
+                    .accessibilityLabel("Overview")
 
-            hourlyPage
-                .containerRelativeFrame(.vertical)
-                .accessibilityLabel("Hourly Forecast")
+                hourlyPage
+                    .containerRelativeFrame(.vertical)
+                    .accessibilityLabel("Hourly Forecast")
 
-            dailyPage
-                .containerRelativeFrame(.vertical)
-                .accessibilityLabel("7-Day Forecast")
+                dailyPage
+                    .containerRelativeFrame(.vertical)
+                    .accessibilityLabel("7-Day Forecast")
 
-            mapPlaceholder
-                .containerRelativeFrame(.vertical)
-                .accessibilityLabel("Weather Map")
+                mapPage
+                    .containerRelativeFrame(.vertical)
+                    .accessibilityLabel("Weather Map")
 
-            locationsPage
-                .containerRelativeFrame(.vertical)
-                .accessibilityLabel("Locations")
-        }
-        .tabViewStyle(.verticalPage)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink {
-                    SettingsView()
-                } label: {
-                    Image(systemName: "gearshape")
-                        .accessibilityLabel("Settings")
+                locationsPage
+                    .containerRelativeFrame(.vertical)
+                    .accessibilityLabel("Locations")
+            }
+            .tabViewStyle(.verticalPage)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        SettingsView()
+                    } label: {
+                        Image(systemName: "gearshape")
+                            .accessibilityLabel("Settings")
+                    }
                 }
             }
         }
@@ -61,6 +66,7 @@ struct ContentView: View {
         .onChange(of: selectedLocationIndex) {
             if let location = currentLocation {
                 preferences.lastViewedLocationId = location.id
+                Task { await refreshAlerts(for: location) }
             }
         }
     }
@@ -70,7 +76,7 @@ struct ContentView: View {
     @ViewBuilder
     private var overviewPage: some View {
         if let weather = currentWeather, let location = currentLocation {
-            OverviewPage(location: location, weather: weather)
+            OverviewPage(location: location, weather: weather, alerts: alerts)
                 .gesture(horizontalSwipeGesture)
         } else if isLoading {
             ProgressView()
@@ -99,14 +105,13 @@ struct ContentView: View {
         }
     }
 
-    private var mapPlaceholder: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("Map")
-                .typeScale(.title)
-                .foregroundStyle(Palette.textPrimary)
-            SecondaryText("Coming in M3", scale: .caption)
-        }
-        .padding(.leading, Spacing.pageLeading)
+    private var mapPage: some View {
+        // F6a static preview; excluded from horizontal city switching per PRD §5.1.
+        MapPreviewPage(
+            location: currentLocation,
+            savedLocations: locations,
+            selectedLayer: $selectedMapLayer
+        )
     }
 
     private var locationsPage: some View {
@@ -166,6 +171,20 @@ struct ContentView: View {
                 // Silently fail per location — show cached or empty
             }
         }
+
+        if let location = currentLocation {
+            await refreshAlerts(for: location)
+        }
         isLoading = false
+    }
+
+    private func refreshAlerts(for location: SavedLocation) async {
+        let desc = location.descriptor
+        let hadAlerts = !alerts.isEmpty
+        let fresh = (try? await alertService.activeAlerts(for: desc)) ?? []
+        alerts = fresh
+        if hadAlerts && fresh.isEmpty {
+            AlertAccessibility.announceCleared()
+        }
     }
 }

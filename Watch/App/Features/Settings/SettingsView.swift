@@ -20,7 +20,11 @@ struct SettingsView: View {
             }
 
             Section {
+                severeAlertsToggle
+                generalAlertsToggle
+                lightningAlertsToggle
                 lightningRadiusStepper
+                allClearToggle
             } header: {
                 Text("Alerts")
             }
@@ -66,6 +70,42 @@ struct SettingsView: View {
         Toggle("Weather effects", isOn: Bindable(preferences).weatherAnimationEnabled)
             .accessibilityLabel("Weather animation effects")
             .accessibilityValue(preferences.weatherAnimationEnabled ? "On" : "Off")
+    }
+
+    private var severeAlertsToggle: some View {
+        Toggle("Severe weather alerts", isOn: alertPreferenceBinding(\.nwsSevereAlertsEnabled))
+            .accessibilityLabel("Severe weather alerts")
+            .accessibilityValue(preferences.preferences.nwsSevereAlertsEnabled ? "On" : "Off")
+    }
+
+    private var generalAlertsToggle: some View {
+        Toggle("General weather alerts", isOn: alertPreferenceBinding(\.nwsGeneralAlertsEnabled))
+            .accessibilityLabel("General weather alerts")
+            .accessibilityValue(preferences.preferences.nwsGeneralAlertsEnabled ? "On" : "Off")
+    }
+
+    private var lightningAlertsToggle: some View {
+        Toggle("Lightning alerts", isOn: alertPreferenceBinding(\.lightningAlertsEnabled))
+            .accessibilityLabel("Lightning alerts")
+            .accessibilityValue(preferences.preferences.lightningAlertsEnabled ? "On" : "Off")
+    }
+
+    private var allClearToggle: some View {
+        Toggle("All-clear notifications", isOn: alertPreferenceBinding(\.allClearNotificationsEnabled))
+            .accessibilityLabel("All-clear notifications")
+            .accessibilityValue(preferences.preferences.allClearNotificationsEnabled ? "On" : "Off")
+    }
+
+    private func alertPreferenceBinding(
+        _ keyPath: ReferenceWritableKeyPath<UserPreferences, Bool>
+    ) -> Binding<Bool> {
+        Binding(
+            get: { preferences.preferences[keyPath: keyPath] },
+            set: {
+                preferences.preferences[keyPath: keyPath] = $0
+                preferences.preferences.updatedAt = Date()
+            }
+        )
     }
 
     private var lightningRadiusStepper: some View {

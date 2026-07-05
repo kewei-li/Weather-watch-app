@@ -7,22 +7,28 @@ enum TypeScale {
     case caption
     case micro
 
-    var font: Font {
+    var baseSize: CGFloat {
         switch self {
-        case .largeTitle:
-            return .system(size: 54, weight: .light, design: .default)
-        case .title:
-            return .system(size: 22, weight: .medium, design: .default)
-        case .body:
-            return .system(size: 15, weight: .regular, design: .default)
-        case .caption:
-            return .system(size: 12, weight: .regular, design: .default)
-        case .micro:
-            return .system(size: 11, weight: .medium, design: .default)
+        case .largeTitle: return 54
+        case .title: return 22
+        case .body: return 15
+        case .caption: return 12
+        case .micro: return 11
         }
     }
 
-    var textStyle: Font.TextStyle {
+    // Weight whitelist per PRD §5.3: Light (temperature display only) / Regular / Medium
+    var weight: Font.Weight {
+        switch self {
+        case .largeTitle: return .light
+        case .title: return .medium
+        case .body: return .regular
+        case .caption: return .regular
+        case .micro: return .medium
+        }
+    }
+
+    var relativeTextStyle: Font.TextStyle {
         switch self {
         case .largeTitle: return .largeTitle
         case .title: return .title2
@@ -31,31 +37,26 @@ enum TypeScale {
         case .micro: return .caption2
         }
     }
-
-    var relativeTo: Font {
-        switch self {
-        case .largeTitle:
-            return .system(size: 54, weight: .light, design: .default).dynamicTypeSize(relativeTo: textStyle)
-        case .title:
-            return .system(size: 22, weight: .medium, design: .default).dynamicTypeSize(relativeTo: textStyle)
-        case .body:
-            return .system(size: 15, weight: .regular, design: .default).dynamicTypeSize(relativeTo: textStyle)
-        case .caption:
-            return .system(size: 12, weight: .regular, design: .default).dynamicTypeSize(relativeTo: textStyle)
-        case .micro:
-            return .system(size: 11, weight: .medium, design: .default).dynamicTypeSize(relativeTo: textStyle)
-        }
-    }
 }
 
-private extension Font {
-    func dynamicTypeSize(relativeTo textStyle: Font.TextStyle) -> Font {
-        self
+// Relative scale: the five fixed tiers scale with Dynamic Type (incl. AX1-AX5)
+// per PRD §5.3 / WCAG 1.4.4.
+private struct TypeScaleModifier: ViewModifier {
+    @ScaledMetric private var scaledSize: CGFloat
+    private let weight: Font.Weight
+
+    init(scale: TypeScale) {
+        _scaledSize = ScaledMetric(wrappedValue: scale.baseSize, relativeTo: scale.relativeTextStyle)
+        weight = scale.weight
+    }
+
+    func body(content: Content) -> some View {
+        content.font(.system(size: scaledSize, weight: weight))
     }
 }
 
 extension View {
     func typeScale(_ scale: TypeScale) -> some View {
-        self.font(scale.font)
+        modifier(TypeScaleModifier(scale: scale))
     }
 }

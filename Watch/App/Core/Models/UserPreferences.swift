@@ -13,6 +13,12 @@ final class UserPreferences {
     var lastViewedLocationId: UUID?
     var weatherAnimationEnabled: Bool
     var showCurrentLocation: Bool
+    // F3 alert notification preferences (PRD §6.3 rule 3).
+    // Defaults declared inline so SwiftData migration of existing stores is safe.
+    var nwsSevereAlertsEnabled: Bool = true
+    var nwsGeneralAlertsEnabled: Bool = true
+    var lightningAlertsEnabled: Bool = true
+    var allClearNotificationsEnabled: Bool = false
     var updatedAt: Date
 
     var temperatureUnit: TemperatureUnit {
@@ -41,6 +47,10 @@ final class UserPreferences {
         self.lastViewedLocationId = nil
         self.weatherAnimationEnabled = true
         self.showCurrentLocation = true
+        self.nwsSevereAlertsEnabled = true
+        self.nwsGeneralAlertsEnabled = true
+        self.lightningAlertsEnabled = true
+        self.allClearNotificationsEnabled = false
         self.updatedAt = Date()
     }
 }
