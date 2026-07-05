@@ -1,0 +1,49 @@
+name: Watch
+options:
+  bundleIdPrefix: com.fable.weather
+  deploymentTarget:
+    watchOS: "26.0"
+  xcodeVersion: "26.1"
+  minimumXcodeGenVersion: "2.40.0"
+  defaultConfig: Debug
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+
+targets:
+  Watch:
+    type: application
+    platform: watchOS
+    sources:
+      - Watch/App
+    resources:
+      - Watch/App/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fable.weather
+        INFOPLIST_KEY_WKApplication_InterfaceType: Default
+        INFOPLIST_KEY_WKWatchOnly: true
+        INFOPLIST_KEY_CFBundleDisplayName: Weather
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+        GENERATE_INFOPLIST_FILE: true
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "1.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Weather uses your location to show current conditions and severe weather alerts for where you are."
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_EMIT_LOC_STRINGS: true
+
+  WatchTests:
+    type: bundle.unit-test
+    platform: watchOS
+    sources:
+      - Watch/Tests
+    dependencies:
+      - target: Watch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fable.weather.tests
+        GENERATE_INFOPLIST_FILE: true

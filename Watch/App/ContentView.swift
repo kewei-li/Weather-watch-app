@@ -1,0 +1,171 @@
+import SwiftData
+import SwiftUI
+
+struct ContentView: View {
+    @Environment(PreferencesManager.self) private var preferences
+    @Environment(\.modelContext) private var modelContext
+    @State private var selectedLocationIndex = 0
+    @State private var locations: [SavedLocation] = []
+    @State private var weatherData: [UUID: LocationWeather] = [:]
+    @State private var isLoading = true
+
+    private let weatherService = WeatherService()
+    private let locationStore = LocationStore()
+
+    var currentLocation: SavedLocation? {
+        guard !locations.isEmpty, selectedLocationIndex < locations.count else { return nil }
+        return locations[selectedLocationIndex]
+    }
+
+    var currentWeather: LocationWeather? {
+        guard let location = currentLocation else { return nil }
+        return weatherData[location.id]
+    }
+
+    var body: some View {
+        TabView {
+            overviewPage
+                .containerRelativeFrame(.vertical)
+                .accessibilityLabel("Overview")
+
+            hourlyPage
+                .containerRelativeFrame(.vertical)
+                .accessibilityLabel("Hourly Forecast")
+
+            dailyPage
+                .containerRelativeFrame(.vertical)
+                .accessibilityLabel("7-Day Forecast")
+
+            mapPlaceholder
+                .containerRelativeFrame(.vertical)
+                .accessibilityLabel("Weather Map")
+
+            locationsPage
+                .containerRelativeFrame(.vertical)
+                .accessibilityLabel("Locations")
+        }
+        .tabViewStyle(.verticalPage)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink {
+                    SettingsView()
+                } label: {
+                    Image(systemName: "gearshape")
+                        .accessibilityLabel("Settings")
+                }
+            }
+        }
+        .task {
+            await loadData()
+        }
+        .onChange(of: selectedLocationIndex) {
+            if let location = currentLocation {
+                preferences.lastViewedLocationId = location.id
+            }
+        }
+    }
+
+    // MARK: - Pages
+
+    @ViewBuilder
+    private var overviewPage: some View {
+        if let weather = currentWeather, let location = currentLocation {
+            OverviewPage(location: location, weather: weather)
+                .gesture(horizontalSwipeGesture)
+        } else if isLoading {
+            ProgressView()
+        } else {
+            emptyState
+        }
+    }
+
+    @ViewBuilder
+    private var hourlyPage: some View {
+        if let weather = currentWeather {
+            HourlyPage(weather: weather)
+                .gesture(horizontalSwipeGesture)
+        } else {
+            ProgressView()
+        }
+    }
+
+    @ViewBuilder
+    private var dailyPage: some View {
+        if let weather = currentWeather {
+            DailyPage(weather: weather)
+                .gesture(horizontalSwipeGesture)
+        } else {
+            ProgressView()
+        }
+    }
+
+    private var mapPlaceholder: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("Map")
+                .typeScale(.title)
+                .foregroundStyle(Palette.textPrimary)
+            SecondaryText("Coming in M3", scale: .caption)
+        }
+        .padding(.leading, Spacing.pageLeading)
+    }
+
+    private var locationsPage: some View {
+        LocationsPage(
+            locations: $locations,
+            selectedIndex: $selectedLocationIndex,
+            onRefresh: { await loadData() }
+        )
+    }
+
+    private var emptyState: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            Text("No locations")
+                .typeScale(.title)
+                .foregroundStyle(Palette.textPrimary)
+            Text("Add a location to see weather data")
+                .typeScale(.body)
+                .foregroundStyle(Palette.textSecondary)
+        }
+        .padding(.leading, Spacing.pageLeading)
+    }
+
+    // MARK: - Horizontal Swipe (city switching)
+
+    private var horizontalSwipeGesture: some Gesture {
+        DragGesture(minimumDistance: 30)
+            .onEnded { value in
+                let horizontal = value.translation.width
+                let vertical = value.translation.height
+                guard abs(horizontal) > abs(vertical) else { return }
+
+                if horizontal < 0, selectedLocationIndex < locations.count - 1 {
+                    withAnimation { selectedLocationIndex += 1 }
+                } else if horizontal > 0, selectedLocationIndex > 0 {
+                    withAnimation { selectedLocationIndex -= 1 }
+                }
+            }
+    }
+
+    // MARK: - Data Loading
+
+    private func loadData() async {
+        isLoading = true
+        locations = locationStore.fetchLocations(context: modelContext)
+
+        if let lastId = preferences.lastViewedLocationId,
+           let index = locations.firstIndex(where: { $0.id == lastId }) {
+            selectedLocationIndex = index
+        }
+
+        for location in locations {
+            let desc = location.descriptor
+            do {
+                let weather = try await weatherService.fetchWeather(for: desc)
+                weatherData[location.id] = weather
+            } catch {
+                // Silently fail per location — show cached or empty
+            }
+        }
+        isLoading = false
+    }
+}

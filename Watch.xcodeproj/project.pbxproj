@@ -1,0 +1,621 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0346681D22F68233B56CBC23 /* AddLocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB7EFA051532BF7BD9647FF /* AddLocationView.swift */; };
+		0435A00E0B444DC07E158144 /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73AA38F3A662E83853D5A6B /* DayDetailView.swift */; };
+		05BF5BD95DB2E9C860FE967A /* UnitFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = C807F2B7B95D6933C08FF942 /* UnitFormatting.swift */; };
+		06711A4088A4A39E8AE9942C /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36BB941187EEE5540780D426 /* LocationManager.swift */; };
+		0816A14ADB3624425A7E3252 /* Entitlements.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B65BECF3DF6055981347AC /* Entitlements.swift */; };
+		0B09FEA181774376F8AC448A /* DailyPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297370FAD510ED7C2942041B /* DailyPage.swift */; };
+		228B59683AD6367F0E8E5D8F /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E1C12D4BE0A4715FD0C928A /* RootView.swift */; };
+		257DC05063465C1BA548632F /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFEC68F6BAB76BE0BDC56524 /* SampleData.swift */; };
+		29CE733E3C2064FF1449B13C /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A27AB2A9AB3AF131D9BD6C3 /* Components.swift */; };
+		34BABAEC57D833C09E5033CB /* EntitlementService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69690AABDF1B56647CA6DCAC /* EntitlementService.swift */; };
+		3608D4AA1342A0C4FC4F7220 /* LocationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9DD21F7C663357A85E46E3 /* LocationStore.swift */; };
+		3CA1EC7A0C3B458BCFADD474 /* WeatherTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C22585A08C574FFC1D8A6A /* WeatherTypes.swift */; };
+		3E082BBB02C2C58018E1D385 /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA47F1052EF78C0218C4D430 /* OnboardingFlow.swift */; };
+		6883C20C045DD78893C51FA3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F58B2BCDD486BF24FE1A1F5 /* ContentView.swift */; };
+		6B12341AAD177DAF16F93880 /* LocationStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278FBAA4D0655067026A7996 /* LocationStoreTests.swift */; };
+		6BDF0130BE8AD925E8394A48 /* HourlyPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BC943B62C009D6D5E0A5AFC /* HourlyPage.swift */; };
+		6E274AD6ABEA7C8A6C27E293 /* WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3163CCD71C5B80A8D355545F /* WatchApp.swift */; };
+		90FFD1F3CC52817B2E972AF9 /* EntitlementServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48230AB8A491B0DF6D1372D7 /* EntitlementServiceTests.swift */; };
+		942EC78B9254C274E1D06632 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD843EFFBBF03FAFBCD425C4 /* SettingsView.swift */; };
+		957803BAFA979107EA17DA6C /* LocationsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7358CB8BE01B7EA1EF4BE052 /* LocationsPage.swift */; };
+		A0CA090E50F3E0433613A591 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 43CC118A21AB19EF4D194637 /* Assets.xcassets */; };
+		A60388FE570E697F730CE24B /* SavedLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C16CE3CFAE48138965601A9D /* SavedLocation.swift */; };
+		B0E16883FBFFAF96EED7D602 /* UserPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE60995BF8657BFE0FA58463 /* UserPreferences.swift */; };
+		B174C2027E0DD8197452263F /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455738D84ADACCCB3B031F18 /* Palette.swift */; };
+		B52FCCCB028DFF8BB1A4BA90 /* UnitFormattingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72FBABED658BCB4F5843826 /* UnitFormattingTests.swift */; };
+		D3BDC381D71533B5491ACF76 /* TypeScale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59B909B5A94767D9ABA72996 /* TypeScale.swift */; };
+		D79988D80A08760DD07F6447 /* OverviewPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 555DE2A84AD8DBB9F2A7B859 /* OverviewPage.swift */; };
+		DE3AC61BA573D7E0B89066CC /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70EB02BB4C518BD38E64DAC3 /* WeatherService.swift */; };
+		DF331A367C16B64544C10F8A /* PreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC29DBA8E3F23117EACA5FA /* PreferencesManager.swift */; };
+		F9602D0B67EE4863CBDEFFB5 /* Spacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6EEA65ACD345C8881D6398D /* Spacing.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EB8B40F6E7A4AD7E81E5BB84 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5912488217C2ABB26F1F99C3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9B0DB6E5560F9925B0AEC9C6;
+			remoteInfo = Watch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		05F23149A42DEF22D0547466 /* WatchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WatchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A27AB2A9AB3AF131D9BD6C3 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		0E1C12D4BE0A4715FD0C928A /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		278FBAA4D0655067026A7996 /* LocationStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationStoreTests.swift; sourceTree = "<group>"; };
+		297370FAD510ED7C2942041B /* DailyPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyPage.swift; sourceTree = "<group>"; };
+		30C22585A08C574FFC1D8A6A /* WeatherTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherTypes.swift; sourceTree = "<group>"; };
+		3163CCD71C5B80A8D355545F /* WatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchApp.swift; sourceTree = "<group>"; };
+		36BB941187EEE5540780D426 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		43CC118A21AB19EF4D194637 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		455738D84ADACCCB3B031F18 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		48230AB8A491B0DF6D1372D7 /* EntitlementServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementServiceTests.swift; sourceTree = "<group>"; };
+		555DE2A84AD8DBB9F2A7B859 /* OverviewPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewPage.swift; sourceTree = "<group>"; };
+		59B909B5A94767D9ABA72996 /* TypeScale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypeScale.swift; sourceTree = "<group>"; };
+		69690AABDF1B56647CA6DCAC /* EntitlementService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementService.swift; sourceTree = "<group>"; };
+		6BC943B62C009D6D5E0A5AFC /* HourlyPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HourlyPage.swift; sourceTree = "<group>"; };
+		6F58B2BCDD486BF24FE1A1F5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		70EB02BB4C518BD38E64DAC3 /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		7358CB8BE01B7EA1EF4BE052 /* LocationsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationsPage.swift; sourceTree = "<group>"; };
+		75A311301D4F9D70A9942F36 /* Watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Watch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C9DD21F7C663357A85E46E3 /* LocationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationStore.swift; sourceTree = "<group>"; };
+		8DC29DBA8E3F23117EACA5FA /* PreferencesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesManager.swift; sourceTree = "<group>"; };
+		ABB7EFA051532BF7BD9647FF /* AddLocationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddLocationView.swift; sourceTree = "<group>"; };
+		AE60995BF8657BFE0FA58463 /* UserPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserPreferences.swift; sourceTree = "<group>"; };
+		B6EEA65ACD345C8881D6398D /* Spacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Spacing.swift; sourceTree = "<group>"; };
+		BA47F1052EF78C0218C4D430 /* OnboardingFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlow.swift; sourceTree = "<group>"; };
+		BD843EFFBBF03FAFBCD425C4 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BFEC68F6BAB76BE0BDC56524 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		C16CE3CFAE48138965601A9D /* SavedLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedLocation.swift; sourceTree = "<group>"; };
+		C72FBABED658BCB4F5843826 /* UnitFormattingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitFormattingTests.swift; sourceTree = "<group>"; };
+		C807F2B7B95D6933C08FF942 /* UnitFormatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnitFormatting.swift; sourceTree = "<group>"; };
+		E1B65BECF3DF6055981347AC /* Entitlements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entitlements.swift; sourceTree = "<group>"; };
+		F73AA38F3A662E83853D5A6B /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		028CE00F3F804BE05CF1E9AF /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				69690AABDF1B56647CA6DCAC /* EntitlementService.swift */,
+				36BB941187EEE5540780D426 /* LocationManager.swift */,
+				7C9DD21F7C663357A85E46E3 /* LocationStore.swift */,
+				8DC29DBA8E3F23117EACA5FA /* PreferencesManager.swift */,
+				BFEC68F6BAB76BE0BDC56524 /* SampleData.swift */,
+				70EB02BB4C518BD38E64DAC3 /* WeatherService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		4F0C40815F8D99352C05E3C1 /* Overview */ = {
+			isa = PBXGroup;
+			children = (
+				555DE2A84AD8DBB9F2A7B859 /* OverviewPage.swift */,
+			);
+			path = Overview;
+			sourceTree = "<group>";
+		};
+		5BBA4AB0A96A0BBAE820340F /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				BEEE87B4A590F7A297821F0F /* Daily */,
+				FD6A90807D4E6B1651E24F59 /* Hourly */,
+				702D0E8F4CA9B59AA9FEF493 /* Locations */,
+				78887C72D25AE62C6875C8ED /* Onboarding */,
+				4F0C40815F8D99352C05E3C1 /* Overview */,
+				9EC0FC3BF1A519363D22612B /* Settings */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		702D0E8F4CA9B59AA9FEF493 /* Locations */ = {
+			isa = PBXGroup;
+			children = (
+				ABB7EFA051532BF7BD9647FF /* AddLocationView.swift */,
+				7358CB8BE01B7EA1EF4BE052 /* LocationsPage.swift */,
+			);
+			path = Locations;
+			sourceTree = "<group>";
+		};
+		7453198E69A6B633B9810317 = {
+			isa = PBXGroup;
+			children = (
+				EE6950CB000681B6DA459E92 /* App */,
+				DC1D2211DABF594DF615EE7E /* Tests */,
+				9EEAD0488C559B0CFB60F4AA /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		78887C72D25AE62C6875C8ED /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				BA47F1052EF78C0218C4D430 /* OnboardingFlow.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		9EC0FC3BF1A519363D22612B /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				BD843EFFBBF03FAFBCD425C4 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		9EEAD0488C559B0CFB60F4AA /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				75A311301D4F9D70A9942F36 /* Watch.app */,
+				05F23149A42DEF22D0547466 /* WatchTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A7A73917082A4E1CAE873D10 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				F8FF2BD4BFA8D7EA0B2342FE /* Models */,
+				028CE00F3F804BE05CF1E9AF /* Services */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		BEEE87B4A590F7A297821F0F /* Daily */ = {
+			isa = PBXGroup;
+			children = (
+				297370FAD510ED7C2942041B /* DailyPage.swift */,
+				F73AA38F3A662E83853D5A6B /* DayDetailView.swift */,
+			);
+			path = Daily;
+			sourceTree = "<group>";
+		};
+		C564C7C74AB0CE190DABA96B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				43CC118A21AB19EF4D194637 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DC1D2211DABF594DF615EE7E /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				48230AB8A491B0DF6D1372D7 /* EntitlementServiceTests.swift */,
+				278FBAA4D0655067026A7996 /* LocationStoreTests.swift */,
+				C72FBABED658BCB4F5843826 /* UnitFormattingTests.swift */,
+			);
+			name = Tests;
+			path = Watch/Tests;
+			sourceTree = "<group>";
+		};
+		E724F56B429A58EB8AE8725D /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				0A27AB2A9AB3AF131D9BD6C3 /* Components.swift */,
+				455738D84ADACCCB3B031F18 /* Palette.swift */,
+				B6EEA65ACD345C8881D6398D /* Spacing.swift */,
+				59B909B5A94767D9ABA72996 /* TypeScale.swift */,
+				C807F2B7B95D6933C08FF942 /* UnitFormatting.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		EE6950CB000681B6DA459E92 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				6F58B2BCDD486BF24FE1A1F5 /* ContentView.swift */,
+				0E1C12D4BE0A4715FD0C928A /* RootView.swift */,
+				3163CCD71C5B80A8D355545F /* WatchApp.swift */,
+				A7A73917082A4E1CAE873D10 /* Core */,
+				E724F56B429A58EB8AE8725D /* DesignSystem */,
+				5BBA4AB0A96A0BBAE820340F /* Features */,
+				C564C7C74AB0CE190DABA96B /* Resources */,
+			);
+			name = App;
+			path = Watch/App;
+			sourceTree = "<group>";
+		};
+		F8FF2BD4BFA8D7EA0B2342FE /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E1B65BECF3DF6055981347AC /* Entitlements.swift */,
+				C16CE3CFAE48138965601A9D /* SavedLocation.swift */,
+				AE60995BF8657BFE0FA58463 /* UserPreferences.swift */,
+				30C22585A08C574FFC1D8A6A /* WeatherTypes.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FD6A90807D4E6B1651E24F59 /* Hourly */ = {
+			isa = PBXGroup;
+			children = (
+				6BC943B62C009D6D5E0A5AFC /* HourlyPage.swift */,
+			);
+			path = Hourly;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9B0DB6E5560F9925B0AEC9C6 /* Watch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 059F66D51A33D9F4025967B2 /* Build configuration list for PBXNativeTarget "Watch" */;
+			buildPhases = (
+				83E93F72A7BFF13DC39D2A31 /* Sources */,
+				416553E0B2F18CA5110C47EF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Watch;
+			packageProductDependencies = (
+			);
+			productName = Watch;
+			productReference = 75A311301D4F9D70A9942F36 /* Watch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BAA48268018729D1599A557A /* WatchTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 21A55CD5839EDFF257541586 /* Build configuration list for PBXNativeTarget "WatchTests" */;
+			buildPhases = (
+				8894AE9846D39500D46D5124 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0F5FB54EEDE4E1DF8D7659AE /* PBXTargetDependency */,
+			);
+			name = WatchTests;
+			packageProductDependencies = (
+			);
+			productName = WatchTests;
+			productReference = 05F23149A42DEF22D0547466 /* WatchTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5912488217C2ABB26F1F99C3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					9B0DB6E5560F9925B0AEC9C6 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = AF16D74E0D26BAED75BF7630 /* Build configuration list for PBXProject "Watch" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7453198E69A6B633B9810317;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9EEAD0488C559B0CFB60F4AA /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9B0DB6E5560F9925B0AEC9C6 /* Watch */,
+				BAA48268018729D1599A557A /* WatchTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		416553E0B2F18CA5110C47EF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0CA090E50F3E0433613A591 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		83E93F72A7BFF13DC39D2A31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0346681D22F68233B56CBC23 /* AddLocationView.swift in Sources */,
+				29CE733E3C2064FF1449B13C /* Components.swift in Sources */,
+				6883C20C045DD78893C51FA3 /* ContentView.swift in Sources */,
+				0B09FEA181774376F8AC448A /* DailyPage.swift in Sources */,
+				0435A00E0B444DC07E158144 /* DayDetailView.swift in Sources */,
+				34BABAEC57D833C09E5033CB /* EntitlementService.swift in Sources */,
+				0816A14ADB3624425A7E3252 /* Entitlements.swift in Sources */,
+				6BDF0130BE8AD925E8394A48 /* HourlyPage.swift in Sources */,
+				06711A4088A4A39E8AE9942C /* LocationManager.swift in Sources */,
+				3608D4AA1342A0C4FC4F7220 /* LocationStore.swift in Sources */,
+				957803BAFA979107EA17DA6C /* LocationsPage.swift in Sources */,
+				3E082BBB02C2C58018E1D385 /* OnboardingFlow.swift in Sources */,
+				D79988D80A08760DD07F6447 /* OverviewPage.swift in Sources */,
+				B174C2027E0DD8197452263F /* Palette.swift in Sources */,
+				DF331A367C16B64544C10F8A /* PreferencesManager.swift in Sources */,
+				228B59683AD6367F0E8E5D8F /* RootView.swift in Sources */,
+				257DC05063465C1BA548632F /* SampleData.swift in Sources */,
+				A60388FE570E697F730CE24B /* SavedLocation.swift in Sources */,
+				942EC78B9254C274E1D06632 /* SettingsView.swift in Sources */,
+				F9602D0B67EE4863CBDEFFB5 /* Spacing.swift in Sources */,
+				D3BDC381D71533B5491ACF76 /* TypeScale.swift in Sources */,
+				05BF5BD95DB2E9C860FE967A /* UnitFormatting.swift in Sources */,
+				B0E16883FBFFAF96EED7D602 /* UserPreferences.swift in Sources */,
+				6E274AD6ABEA7C8A6C27E293 /* WatchApp.swift in Sources */,
+				DE3AC61BA573D7E0B89066CC /* WeatherService.swift in Sources */,
+				3CA1EC7A0C3B458BCFADD474 /* WeatherTypes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8894AE9846D39500D46D5124 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90FFD1F3CC52817B2E972AF9 /* EntitlementServiceTests.swift in Sources */,
+				6B12341AAD177DAF16F93880 /* LocationStoreTests.swift in Sources */,
+				B52FCCCB028DFF8BB1A4BA90 /* UnitFormattingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0F5FB54EEDE4E1DF8D7659AE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9B0DB6E5560F9925B0AEC9C6 /* Watch */;
+			targetProxy = EB8B40F6E7A4AD7E81E5BB84 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02C9ABA42C52C9644466B937 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Weather;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Weather uses your location to show current conditions and severe weather alerts for where you are.";
+				INFOPLIST_KEY_WKApplication_InterfaceType = Default;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fable.weather;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		02CCF1C092045C01DD0DE791 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		206609EC808EDA590802119B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.fable.weather.tests;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Watch.app/Watch";
+			};
+			name = Release;
+		};
+		9225C34ECC8C9CB22A2B2B87 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		C3911B40E048508D9031F97A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.fable.weather.tests;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Watch.app/Watch";
+			};
+			name = Debug;
+		};
+		E459E978C1C44D9F47949D8D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Weather;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Weather uses your location to show current conditions and severe weather alerts for where you are.";
+				INFOPLIST_KEY_WKApplication_InterfaceType = Default;
+				INFOPLIST_KEY_WKWatchOnly = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.fable.weather;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		059F66D51A33D9F4025967B2 /* Build configuration list for PBXNativeTarget "Watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E459E978C1C44D9F47949D8D /* Debug */,
+				02C9ABA42C52C9644466B937 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		21A55CD5839EDFF257541586 /* Build configuration list for PBXNativeTarget "WatchTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C3911B40E048508D9031F97A /* Debug */,
+				206609EC808EDA590802119B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AF16D74E0D26BAED75BF7630 /* Build configuration list for PBXProject "Watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02CCF1C092045C01DD0DE791 /* Debug */,
+				9225C34ECC8C9CB22A2B2B87 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5912488217C2ABB26F1F99C3 /* Project object */;
+}
