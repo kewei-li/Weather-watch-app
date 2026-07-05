@@ -90,6 +90,7 @@ struct MapPreviewPage: View {
 
     /// MOCK: stands in for the data timestamp baked into the server composite.
     @State private var dataTimestamp = Date()
+    @State private var showingLayerPicker = false
 
     init(
         location: SavedLocation?,
@@ -110,7 +111,7 @@ struct MapPreviewPage: View {
                     .padding(.leading, Spacing.pageLeading)
 
                 if let location {
-                    layerChips
+                    layerPickerButton
 
                     mapPreview(for: location)
                         .padding(.horizontal, Spacing.pageLeading)
@@ -131,57 +132,58 @@ struct MapPreviewPage: View {
             }
             .padding(.bottom, Spacing.sm)
         }
-    }
-
-    // MARK: - Layer Chips
-
-    /// Horizontal chip strip. A horizontal ScrollView is safe inside the
-    /// vertical pager: it never consumes vertical drags, and the map page is
-    /// not part of the horizontal city-switching set (PRD §5.1).
-    private var layerChips: some View {
-        ScrollView(.horizontal) {
-            HStack(spacing: Spacing.xs) {
-                ForEach(MapLayer.allCases) { layer in
-                    layerChip(for: layer)
-                }
-            }
-            .padding(.horizontal, Spacing.pageLeading)
+        .sheet(isPresented: $showingLayerPicker) {
+            MapLayerPickerSheet(selectedLayer: layerSelectionBinding)
         }
-        .scrollIndicators(.hidden)
     }
 
-    private func layerChip(for layer: MapLayer) -> some View {
-        let isSelected = layer == selectedLayer
-        return Button {
-            selectLayer(layer)
+    // MARK: - Layer Picker
+
+    /// A single non-scrolling tap target that opens the same sheet-backed
+    /// picker F6b uses. Replaces an earlier horizontal `ScrollView` chip strip,
+    /// which — despite being safe against vertical paging in practice — was a
+    /// drag-consuming view placed inside the paging container, violating
+    /// CLAUDE.md's unconditional pager rule ("分页容器内禁止放置任何消费拖动手势
+    /// 的视图") and PRD §6.6 F6a rule 1 ("页内无可拖动元素"). A tap-only button
+    /// has no gesture recognizer that can claim a drag at all.
+    private var layerPickerButton: some View {
+        Button {
+            showingLayerPicker = true
         } label: {
-            Text(layer.displayName)
-                .typeScale(.micro)
-                .foregroundStyle(isSelected ? Palette.textPrimary : Palette.textSecondary)
-                .padding(.horizontal, Spacing.sm)
-                // >= 24x24 pt tap target (WCAG 2.5.8)
-                .frame(minWidth: 32, minHeight: 24)
-                .overlay(
-                    Capsule()
-                        .stroke(
-                            isSelected ? Palette.textPrimary : Palette.hairline,
-                            lineWidth: isSelected ? 1 : 0.5
-                        )
-                )
+            HStack(spacing: Spacing.xs) {
+                Text(selectedLayer.displayName)
+                    .typeScale(.caption)
+                    .foregroundStyle(Palette.textPrimary)
+                Image(systemName: "chevron.up.chevron.down")
+                    .typeScale(.micro)
+                    .foregroundStyle(Palette.textTertiary)
+            }
+            .padding(.horizontal, Spacing.sm)
+            // >= 24x24 pt tap target (WCAG 2.5.8)
+            .frame(minHeight: 24)
+            .overlay(
+                Capsule().stroke(Palette.hairline, lineWidth: 0.5)
+            )
         }
         .buttonStyle(.plain)
         .contentShape(Capsule())
-        .accessibilityLabel(layer.displayName)
-        .accessibilityHint("Selects the \(layer.displayName) map layer")
-        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
+        .padding(.leading, Spacing.pageLeading)
+        .accessibilityLabel("Map layer")
+        .accessibilityValue(selectedLayer.displayName)
+        .accessibilityHint("Chooses the weather data layer")
     }
 
-    private func selectLayer(_ layer: MapLayer) {
-        guard layer != selectedLayer else { return }
-        selectedLayer = layer
-        // MOCK: a real implementation would fetch the cached composite for
-        // this layer and surface its server-side timestamp instead.
-        dataTimestamp = Date()
+    private var layerSelectionBinding: Binding<MapLayer> {
+        Binding(
+            get: { selectedLayer },
+            set: { newValue in
+                guard newValue != selectedLayer else { return }
+                selectedLayer = newValue
+                // MOCK: a real implementation would fetch the cached composite
+                // for this layer and surface its server-side timestamp instead.
+                dataTimestamp = Date()
+            }
+        )
     }
 
     // MARK: - Map Preview

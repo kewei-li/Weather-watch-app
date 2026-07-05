@@ -350,11 +350,12 @@ struct FullScreenMapView: View {
 
 // MARK: - Layer Picker Sheet
 
-/// Layer "menu" for F6b. SwiftUI `Menu` is unavailable on watchOS, so the
-/// menu is a sheet-backed list — same semantics: switches the layer and
-/// writes back through the binding so F6a keeps the last selection.
+/// Layer "menu" shared by F6a and F6b. SwiftUI `Menu` is unavailable on
+/// watchOS, so the menu is a sheet-backed list — same semantics: switches the
+/// layer and writes back through the binding so the other side keeps the
+/// last selection.
 @MainActor
-private struct MapLayerPickerSheet: View {
+struct MapLayerPickerSheet: View {
     @Binding var selectedLayer: MapLayer
     @Environment(\.dismiss) private var dismiss
 
