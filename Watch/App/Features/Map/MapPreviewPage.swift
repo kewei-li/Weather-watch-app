@@ -231,6 +231,10 @@ struct MapPreviewPage: View {
             .overlay(Rectangle().stroke(Palette.hairline, lineWidth: 0.5))
         }
         .buttonStyle(.plain)
+        // Collapse the live Map's own accessibility subtree (e.g. the
+        // annotation) before applying the single explicit label — matches
+        // FullScreenMapView.mapElement and AlertBannerView/AlertCenterView.
+        .accessibilityElement(children: .ignore)
         .accessibilityLabel(mapAccessibilityLabel)
         .accessibilityHint("Opens the full-screen interactive map")
     }
@@ -261,27 +265,45 @@ struct MapPreviewPage: View {
     // MARK: - Legend
 
     private var legendStrip: some View {
-        let labels = selectedLayer.legendLabels
-        return HStack(spacing: Spacing.sm) {
-            ForEach(Array(labels.enumerated()), id: \.offset) { index, label in
-                HStack(spacing: Spacing.xxs) {
-                    Rectangle()
-                        .fill(legendSwatchColor(index: index, count: labels.count))
-                        .frame(width: 8, height: 8)
-                    Text(label)
-                        .typeScale(.micro)
-                        .foregroundStyle(
-                            selectedLayer.mockHasData
-                                ? Palette.textSecondary
-                                : Palette.textTertiary
-                        )
-                }
-            }
+        // ViewThatFits reflows to a vertical stack instead of clipping when
+        // scaled labels at large Dynamic Type sizes overflow the screen width
+        // (WCAG 1.4.10 / PRD §5.3 rule 2: "特大字号下布局纵向重排、不截断").
+        ViewThatFits(in: .horizontal) {
+            legendSwatches(axis: .horizontal)
+            legendSwatches(axis: .vertical)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
             "Legend: \(selectedLayer.legendLabels.joined(separator: ", "))"
         )
+    }
+
+    private enum LegendAxis { case horizontal, vertical }
+
+    private func legendSwatches(axis: LegendAxis) -> some View {
+        let labels = selectedLayer.legendLabels
+        let entries = ForEach(Array(labels.enumerated()), id: \.offset) { index, label in
+            HStack(spacing: Spacing.xxs) {
+                Rectangle()
+                    .fill(legendSwatchColor(index: index, count: labels.count))
+                    .frame(width: 8, height: 8)
+                Text(label)
+                    .typeScale(.micro)
+                    .foregroundStyle(
+                        selectedLayer.mockHasData
+                            ? Palette.textSecondary
+                            : Palette.textTertiary
+                    )
+            }
+        }
+        return Group {
+            switch axis {
+            case .horizontal:
+                HStack(spacing: Spacing.sm) { entries }
+            case .vertical:
+                VStack(alignment: .leading, spacing: Spacing.xxs) { entries }
+            }
+        }
     }
 
     private func legendSwatchColor(index: Int, count: Int) -> Color {

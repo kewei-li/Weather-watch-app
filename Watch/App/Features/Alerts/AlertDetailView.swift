@@ -58,7 +58,7 @@ struct AlertDetailView: View {
     private var severityChip: some View {
         Text(alert.severity.displayName)
             .typeScale(.micro)
-            .foregroundStyle(Palette.textPrimary)
+            .foregroundStyle(alert.severity.onFillColor)
             .padding(.horizontal, Spacing.sm)
             .padding(.vertical, Spacing.xxs)
             .background(alert.severity.bannerColor, in: Capsule())

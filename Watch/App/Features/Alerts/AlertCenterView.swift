@@ -40,9 +40,7 @@ struct AlertCenterView: View {
 
     private func row(for alert: WeatherAlert) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(alert.severity.displayName)
-                .typeScale(.micro)
-                .foregroundStyle(alert.severity.bannerColor)
+            severityChip(for: alert)
 
             Text(alert.eventName)
                 .typeScale(.body)
@@ -58,6 +56,20 @@ struct AlertCenterView: View {
                 .foregroundStyle(Palette.textSecondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Filled severity chip — matches AlertDetailView's severityChip. Using
+    /// `bannerColor` as raw TEXT color directly on `Palette.background` (the
+    /// prior implementation) fails WCAG 1.4.3 for cautionAmber in light theme
+    /// (~2.3:1, amber-on-near-white); the filled chip pairs each severity
+    /// color with its dedicated `onFillColor`, which is verified >= 4.5:1.
+    private func severityChip(for alert: WeatherAlert) -> some View {
+        Text(alert.severity.displayName)
+            .typeScale(.micro)
+            .foregroundStyle(alert.severity.onFillColor)
+            .padding(.horizontal, Spacing.sm)
+            .padding(.vertical, Spacing.xxs)
+            .background(alert.severity.bannerColor, in: Capsule())
     }
 
     private func expiresLabel(for alert: WeatherAlert) -> String {

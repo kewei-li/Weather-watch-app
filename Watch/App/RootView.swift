@@ -6,6 +6,7 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
     @State private var preferencesManager: PreferencesManager?
+    @State private var syncCoordinator = SyncCoordinator()
     @State private var resolvedScheme: ColorScheme = .dark
 
     var body: some View {
@@ -26,9 +27,11 @@ struct RootView: View {
                 if manager.onboardingCompleted {
                     ContentView()
                         .environment(manager)
+                        .environment(syncCoordinator)
                 } else {
                     OnboardingFlow()
                         .environment(manager)
+                        .environment(syncCoordinator)
                 }
             } else {
                 ProgressView()
@@ -50,6 +53,7 @@ struct RootView: View {
 
             preferencesManager = manager
             resolveTheme()
+            syncCoordinator.start(context: modelContext)
         }
         .onChange(of: scenePhase) { _, phase in
             // "Auto" theme applies only on foreground entry — no mid-use flips (WCAG 3.2.2).

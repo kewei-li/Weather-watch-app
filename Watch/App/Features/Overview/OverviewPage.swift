@@ -65,26 +65,40 @@ struct OverviewPage: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// Non-scrolling by design: ContentView wraps the whole Overview page in a
+    /// horizontal DragGesture for city-switching (PRD §5.1). A horizontal
+    /// ScrollView here would be a second, same-axis drag-consuming view
+    /// nested inside that gesture's region — the identical hazard class the
+    /// F6a layer-picker fix eliminated, and CLAUDE.md's pager rule prefers
+    /// resolving via navigation-structure isolation over gesture-arbitration
+    /// logic. `ViewThatFits` degrades to fewer items rather than clipping at
+    /// large Dynamic Type sizes (WCAG 1.4.10) instead of needing to scroll.
     private var miniHourlyStrip: some View {
         let upcoming = Array(weather.hourly.prefix(6))
-        return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Spacing.md) {
-                ForEach(upcoming) { hour in
-                    VStack(spacing: Spacing.xs) {
-                        Text(hourLabel(hour.date))
-                            .typeScale(.micro)
-                            .foregroundStyle(Palette.textTertiary)
-                        WeatherIcon(symbolName: hour.condition.sfSymbol, size: .small)
-                        Text(UnitFormatter.shared.formatTemperature(
-                            hour.temperatureCelsius,
-                            unit: preferences.temperatureUnit
-                        ))
-                        .typeScale(.caption)
-                        .monospacedDigit()
-                        .foregroundStyle(Palette.textPrimary)
-                    }
-                    .accessibilityElement(children: .combine)
+        return ViewThatFits(in: .horizontal) {
+            hourlyStripRow(Array(upcoming.prefix(6)))
+            hourlyStripRow(Array(upcoming.prefix(4)))
+            hourlyStripRow(Array(upcoming.prefix(3)))
+        }
+    }
+
+    private func hourlyStripRow(_ hours: [HourlyForecast]) -> some View {
+        HStack(spacing: Spacing.md) {
+            ForEach(hours) { hour in
+                VStack(spacing: Spacing.xs) {
+                    Text(hourLabel(hour.date))
+                        .typeScale(.micro)
+                        .foregroundStyle(Palette.textTertiary)
+                    WeatherIcon(symbolName: hour.condition.sfSymbol, size: .small)
+                    Text(UnitFormatter.shared.formatTemperature(
+                        hour.temperatureCelsius,
+                        unit: preferences.temperatureUnit
+                    ))
+                    .typeScale(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(Palette.textPrimary)
                 }
+                .accessibilityElement(children: .combine)
             }
         }
     }

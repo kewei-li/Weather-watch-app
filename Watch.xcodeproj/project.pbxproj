@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0016B85D991CC3CB1943F3C0 /* SyncCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45F3A4A177C0C7B8B6DA863A /* SyncCoordinator.swift */; };
 		0346681D22F68233B56CBC23 /* AddLocationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB7EFA051532BF7BD9647FF /* AddLocationView.swift */; };
 		0435A00E0B444DC07E158144 /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F73AA38F3A662E83853D5A6B /* DayDetailView.swift */; };
 		05BF5BD95DB2E9C860FE967A /* UnitFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = C807F2B7B95D6933C08FF942 /* UnitFormatting.swift */; };
@@ -100,6 +101,7 @@
 		36BB941187EEE5540780D426 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		43CC118A21AB19EF4D194637 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		455738D84ADACCCB3B031F18 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		45F3A4A177C0C7B8B6DA863A /* SyncCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncCoordinator.swift; sourceTree = "<group>"; };
 		4709A2A3CA5312CA5EC969C8 /* AlertService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertService.swift; sourceTree = "<group>"; };
 		48230AB8A491B0DF6D1372D7 /* EntitlementServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntitlementServiceTests.swift; sourceTree = "<group>"; };
 		4B038B8797A35F07CE72636B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -178,6 +180,7 @@
 		463655C7EC8529EED42700D3 /* Sync */ = {
 			isa = PBXGroup;
 			children = (
+				45F3A4A177C0C7B8B6DA863A /* SyncCoordinator.swift */,
 				98D1DEEFF44E4B62B1150FD3 /* SyncModels.swift */,
 				D6DACDA17A1BE82184C39222 /* SyncService.swift */,
 				D8CBD09E173175E8F8AB5D57 /* SyncTransport.swift */,
@@ -495,6 +498,7 @@
 				A60388FE570E697F730CE24B /* SavedLocation.swift in Sources */,
 				942EC78B9254C274E1D06632 /* SettingsView.swift in Sources */,
 				F9602D0B67EE4863CBDEFFB5 /* Spacing.swift in Sources */,
+				0016B85D991CC3CB1943F3C0 /* SyncCoordinator.swift in Sources */,
 				E62616EB063409C2E03249B6 /* SyncModels.swift in Sources */,
 				899BF5A2C983DEF36D04088C /* SyncService.swift in Sources */,
 				B545ACE5DC8E44570C5138CA /* SyncTransport.swift in Sources */,

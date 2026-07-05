@@ -31,14 +31,14 @@ struct AlertBannerView: View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(top.eventName)
                 .typeScale(.body)
-                .foregroundStyle(Palette.textPrimary)
+                .foregroundStyle(top.severity.onFillColor)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             if sortedAlerts.count > 1 {
                 Text("1 of \(sortedAlerts.count)")
                     .typeScale(.micro)
                     .monospacedDigit()
-                    .foregroundStyle(Palette.textPrimary)
+                    .foregroundStyle(top.severity.onFillColor)
             }
         }
         .padding(.horizontal, Spacing.sm)

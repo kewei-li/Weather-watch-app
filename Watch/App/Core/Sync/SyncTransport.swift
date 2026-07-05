@@ -111,7 +111,7 @@ final class WatchConnectivityTransport: NSObject, SyncTransport, WCSessionDelega
             let data = applicationContext[Self.payloadKey] as? Data,
             let payload = try? JSONDecoder().decode(SyncPayload.self, from: data)
         else { return }
-        state.withLock { $0.continuation?.yield(payload) }
+        _ = state.withLock { $0.continuation?.yield(payload) }
     }
 }
 

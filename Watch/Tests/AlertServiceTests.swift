@@ -142,4 +142,22 @@ struct AlertServiceTests {
             #expect(whitelist.contains(severity.bannerColor))
         }
     }
+
+    @Test("Each severity's onFillColor is the dedicated contrast-safe pairing for its bannerColor")
+    func severityOnFillColorPairing() {
+        // Regression test for a WCAG 1.4.3 failure: textPrimary-on-bannerColor
+        // measured as low as 1.51:1 (white on cautionAmber, dark theme).
+        // onFillColor must never equal textPrimary/textSecondary/textTertiary —
+        // it has to be the severity-specific token, not the page-text token.
+        let pageTextTokens: Set<Color> = [Palette.textPrimary, Palette.textSecondary, Palette.textTertiary]
+
+        #expect(WeatherAlert.Severity.extreme.onFillColor == Palette.onAlertFill)
+        #expect(WeatherAlert.Severity.severe.onFillColor == Palette.onAlertFill)
+        #expect(WeatherAlert.Severity.moderate.onFillColor == Palette.onCautionFill)
+        #expect(WeatherAlert.Severity.minor.onFillColor == Palette.onCautionFill)
+
+        for severity in WeatherAlert.Severity.allCases {
+            #expect(!pageTextTokens.contains(severity.onFillColor))
+        }
+    }
 }

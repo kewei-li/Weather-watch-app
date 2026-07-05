@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var alerts: [WeatherAlert] = []
     @State private var selectedMapLayer: MapLayer = .radar
     @State private var isLoading = true
+    @State private var alertRefreshToken = UUID()
 
     private let weatherService = WeatherService()
     private let locationStore = LocationStore()
@@ -179,9 +180,17 @@ struct ContentView: View {
     }
 
     private func refreshAlerts(for location: SavedLocation) async {
+        // Generation token: loadData() and the city-switch onChange handler
+        // can both be mid-flight for different cities at once. Whichever call
+        // is newest wins by marking itself current before awaiting; a call
+        // that finds itself superseded on return drops its (possibly stale
+        // or out-of-order) result instead of clobbering a newer one.
+        let token = UUID()
+        alertRefreshToken = token
         let desc = location.descriptor
         let hadAlerts = !alerts.isEmpty
         let fresh = (try? await alertService.activeAlerts(for: desc)) ?? []
+        guard token == alertRefreshToken else { return }
         alerts = fresh
         if hadAlerts && fresh.isEmpty {
             AlertAccessibility.announceCleared()

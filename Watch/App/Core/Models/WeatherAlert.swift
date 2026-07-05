@@ -42,6 +42,16 @@ struct WeatherAlert: Identifiable, Sendable, Equatable {
             case .moderate, .minor: return Palette.cautionAmber
             }
         }
+
+        /// The text color that clears WCAG 1.4.3 (4.5:1) when painted on
+        /// `bannerColor`. Always use this pairing — never `textPrimary` —
+        /// anywhere severity text sits on its own fill.
+        var onFillColor: Color {
+            switch self {
+            case .extreme, .severe: return Palette.onAlertFill
+            case .moderate, .minor: return Palette.onCautionFill
+            }
+        }
     }
 
     let id: UUID

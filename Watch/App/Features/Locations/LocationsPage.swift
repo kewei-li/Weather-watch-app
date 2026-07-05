@@ -6,6 +6,7 @@ struct LocationsPage: View {
     @Binding var selectedIndex: Int
     let onRefresh: () async -> Void
     @Environment(\.modelContext) private var modelContext
+    @Environment(SyncCoordinator.self) private var syncCoordinator
     @State private var showAddLocation = false
 
     private let locationStore = LocationStore()
@@ -26,6 +27,7 @@ struct LocationsPage: View {
                 do {
                     try locationStore.addLocation(newLocation, context: modelContext)
                     await onRefresh()
+                    syncCoordinator.notifyLocalChange(context: modelContext)
                 } catch {
                     // Location limit reached — handled in UI
                 }
@@ -95,6 +97,7 @@ struct LocationsPage: View {
     }
 
     private func deleteLocations(at offsets: IndexSet) {
+        let previouslySelectedID = locations.indices.contains(selectedIndex) ? locations[selectedIndex].id : nil
         for index in offsets {
             let location = locations[index]
             if !location.isCurrentLocation {
@@ -103,10 +106,33 @@ struct LocationsPage: View {
         }
         let removable = IndexSet(offsets.filter { !locations[$0].isCurrentLocation })
         locations.remove(atOffsets: removable)
+        reconcileSelectedIndex(previouslySelectedID: previouslySelectedID)
+        syncCoordinator.notifyLocalChange(context: modelContext)
     }
 
     private func deleteLocation(_ location: SavedLocation) {
+        let previouslySelectedID = locations.indices.contains(selectedIndex) ? locations[selectedIndex].id : nil
         locationStore.deleteLocation(location, context: modelContext)
         locations.removeAll { $0.id == location.id }
+        reconcileSelectedIndex(previouslySelectedID: previouslySelectedID)
+        syncCoordinator.notifyLocalChange(context: modelContext)
+    }
+
+    /// Deletion shrinks `locations` (a binding shared with ContentView) but
+    /// never touched `selectedIndex` on its own — an index pointing at or
+    /// past the removed rows would either go out of bounds (currentLocation
+    /// resolves to nil, wrongly showing the empty state with locations still
+    /// present) or silently land on the wrong city. Re-anchor on the city the
+    /// user was actually viewing when it survives, otherwise clamp into range.
+    private func reconcileSelectedIndex(previouslySelectedID: UUID?) {
+        guard !locations.isEmpty else {
+            selectedIndex = 0
+            return
+        }
+        if let id = previouslySelectedID, let newIndex = locations.firstIndex(where: { $0.id == id }) {
+            selectedIndex = newIndex
+        } else {
+            selectedIndex = min(selectedIndex, locations.count - 1)
+        }
     }
 }
