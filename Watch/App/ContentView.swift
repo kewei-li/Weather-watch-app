@@ -33,16 +33,19 @@ struct ContentView: View {
             TabView {
                 overviewPage
                     .containerRelativeFrame(.vertical)
+                    .contentMargins(.top, cityIndicatorClearance, for: .scrollContent)
                     .overlay(alignment: .top) { cityPageIndicator }
                     .accessibilityLabel(String(localized: "Overview"))
 
                 hourlyPage
                     .containerRelativeFrame(.vertical)
+                    .contentMargins(.top, cityIndicatorClearance, for: .scrollContent)
                     .overlay(alignment: .top) { cityPageIndicator }
                     .accessibilityLabel(String(localized: "Hourly Forecast"))
 
                 dailyPage
                     .containerRelativeFrame(.vertical)
+                    .contentMargins(.top, cityIndicatorClearance, for: .scrollContent)
                     .overlay(alignment: .top) { cityPageIndicator }
                     .accessibilityLabel(String(localized: "7-Day Forecast"))
 
@@ -171,6 +174,13 @@ struct ContentView: View {
         }
     }
 
+    /// Top inset reserved on the weather content pages so their first element
+    /// (the alert banner / page title) clears the overlaid city indicator
+    /// instead of butting against it. Only reserved when the indicator shows.
+    private var cityIndicatorClearance: CGFloat {
+        locations.count > 1 ? Spacing.md : 0
+    }
+
     // MARK: - Horizontal Swipe (city switching)
 
     private var horizontalSwipeGesture: some Gesture {
@@ -199,13 +209,22 @@ struct ContentView: View {
             selectedLocationIndex = index
         }
 
+        // Cached-first: seed from the last-known on-disk snapshot so the UI
+        // shows real data on the first frame instead of a spinner; the "Data
+        // as of" footer conveys its age until the fresh fetch lands below.
+        for location in locations where weatherData[location.id] == nil {
+            if let cached = await weatherService.cachedWeather(for: location.descriptor) {
+                weatherData[location.id] = cached
+            }
+        }
+
         for location in locations {
             let desc = location.descriptor
             do {
                 let weather = try await weatherService.fetchWeather(for: desc)
                 weatherData[location.id] = weather
             } catch {
-                // Silently fail per location — show cached or empty
+                // Silently fail per location — keep the cached snapshot shown.
             }
         }
 

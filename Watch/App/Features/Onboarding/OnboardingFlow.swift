@@ -105,6 +105,10 @@ struct WelcomeStep: View {
             Text("Your day\u{2019}s weather, the moment you look.")
                 .typeScale(.body)
                 .foregroundStyle(Palette.textSecondary)
+                // Let the value prop wrap to as many lines as it needs instead
+                // of truncating with an ellipsis — a truncated first line reads
+                // as "unfinished" on the very first screen.
+                .fixedSize(horizontal: false, vertical: true)
 
             Spacer()
 
@@ -130,6 +134,7 @@ struct LocationPermissionStep: View {
             Text("Weather uses your location for current conditions and severe weather alerts nearby.")
                 .typeScale(.caption)
                 .foregroundStyle(Palette.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
 
             Spacer()
 
@@ -226,6 +231,7 @@ struct NotificationPermissionStep: View {
             Text("Get notified about severe weather warnings and nearby lightning from the National Weather Service.")
                 .typeScale(.caption)
                 .foregroundStyle(Palette.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
 
             Spacer()
 
@@ -292,10 +298,12 @@ struct CompleteStep: View {
             Text("Turn the Digital Crown to explore hourly and daily forecasts.")
                 .typeScale(.caption)
                 .foregroundStyle(Palette.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
 
             Text("Swipe left or right to switch cities.")
                 .typeScale(.caption)
                 .foregroundStyle(Palette.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
 
             Spacer()
 

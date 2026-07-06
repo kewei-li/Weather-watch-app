@@ -68,7 +68,7 @@ enum ParticleState: String, Sendable {
     case thunderstorm
 }
 
-struct HourlyForecast: Identifiable, Sendable {
+struct HourlyForecast: Identifiable, Sendable, Codable {
     let id: UUID
     let date: Date
     let temperatureCelsius: Double
@@ -117,7 +117,7 @@ struct HourlyForecast: Identifiable, Sendable {
     }
 }
 
-struct DailyForecast: Identifiable, Sendable {
+struct DailyForecast: Identifiable, Sendable, Codable {
     let id: UUID
     let date: Date
     let highTemperatureCelsius: Double
@@ -157,7 +157,7 @@ struct DailyForecast: Identifiable, Sendable {
     }
 }
 
-struct CurrentWeather: Sendable {
+struct CurrentWeather: Sendable, Codable {
     let temperatureCelsius: Double
     let feelsLikeCelsius: Double
     let condition: WeatherCondition
@@ -170,7 +170,7 @@ struct CurrentWeather: Sendable {
     let fetchedAt: Date
 }
 
-struct LocationWeather: Sendable {
+struct LocationWeather: Sendable, Codable {
     let locationId: UUID
     let current: CurrentWeather
     let hourly: [HourlyForecast]

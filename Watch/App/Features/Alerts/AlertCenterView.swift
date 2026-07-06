@@ -39,35 +39,43 @@ struct AlertCenterView: View {
     }
 
     private func row(for alert: WeatherAlert) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            severityChip(for: alert)
-
+        // Lead with the event name — the field that actually distinguishes one
+        // alert from another. The severity is demoted to a small inline chip on
+        // the metadata line so a list of same-severity alerts no longer reads
+        // as a stacked wall of identical loud chips. Location (secondary) and
+        // expiry time (tertiary) are given distinct weights.
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(alert.eventName)
                 .typeScale(.body)
                 .foregroundStyle(Palette.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
 
-            Text(alert.locationName)
-                .typeScale(.caption)
-                .foregroundStyle(Palette.textSecondary)
+            HStack(spacing: Spacing.xs) {
+                severityChip(for: alert)
+                Text(alert.locationName)
+                    .typeScale(.caption)
+                    .foregroundStyle(Palette.textSecondary)
+            }
 
             Text("Until \(expiresLabel(for: alert))")
                 .typeScale(.caption)
                 .monospacedDigit()
-                .foregroundStyle(Palette.textSecondary)
+                .foregroundStyle(Palette.textTertiary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// Filled severity chip — matches AlertDetailView's severityChip. Using
-    /// `bannerColor` as raw TEXT color directly on `Palette.background` (the
-    /// prior implementation) fails WCAG 1.4.3 for cautionAmber in light theme
-    /// (~2.3:1, amber-on-near-white); the filled chip pairs each severity
-    /// color with its dedicated `onFillColor`, which is verified >= 4.5:1.
+    /// Small filled severity chip — matches AlertDetailView's severityChip.
+    /// Using `bannerColor` as raw TEXT color directly on `Palette.background`
+    /// (the prior implementation) fails WCAG 1.4.3 for cautionAmber in light
+    /// theme (~2.3:1, amber-on-near-white); the filled chip pairs each severity
+    /// color with its dedicated `onFillColor`, which is verified >= 4.5:1. Kept
+    /// compact (it is now secondary to the event name).
     private func severityChip(for alert: WeatherAlert) -> some View {
         Text(alert.severity.displayName)
             .typeScale(.micro)
             .foregroundStyle(alert.severity.onFillColor)
-            .padding(.horizontal, Spacing.sm)
+            .padding(.horizontal, Spacing.xs)
             .padding(.vertical, Spacing.xxs)
             .background(alert.severity.bannerColor, in: Capsule())
     }

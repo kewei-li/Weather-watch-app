@@ -16,11 +16,28 @@ protocol WeatherServiceProtocol: Sendable {
     func fetchWeather(for location: LocationDescriptor) async throws -> LocationWeather
     func fetchHourlyForecast(for location: LocationDescriptor, hours: Int) async throws -> [HourlyForecast]
     func fetchDailyForecast(for location: LocationDescriptor) async throws -> [DailyForecast]
+    /// Last-known weather for a location without a network round-trip: the
+    /// in-memory cache, else the on-disk snapshot from a previous launch.
+    /// Used to render cached-first on cold start instead of a bare spinner
+    /// (PRD §7.2 "先展示缓存后刷新"). `nil` if nothing has ever been fetched.
+    func cachedWeather(for location: LocationDescriptor) async -> LocationWeather?
 }
 
 actor WeatherService: WeatherServiceProtocol {
     private var cache: [UUID: (weather: LocationWeather, fetchedAt: Date)] = [:]
     private let cacheDuration: TimeInterval = 600
+
+    /// Directory for cross-launch weather snapshots (one JSON file per
+    /// location). In Caches so the system can evict it under pressure.
+    private let diskCacheURL: URL? = {
+        let fm = FileManager.default
+        guard let base = try? fm.url(
+            for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true
+        ) else { return nil }
+        let dir = base.appendingPathComponent("WeatherCache", isDirectory: true)
+        try? fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir
+    }()
 
     func fetchWeather(for location: LocationDescriptor) async throws -> LocationWeather {
         if let cached = cache[location.id],
@@ -30,7 +47,31 @@ actor WeatherService: WeatherServiceProtocol {
 
         let weather = try await performFetch(for: location)
         cache[location.id] = (weather, Date())
+        persist(weather)
         return weather
+    }
+
+    func cachedWeather(for location: LocationDescriptor) -> LocationWeather? {
+        if let cached = cache[location.id] {
+            return cached.weather
+        }
+        guard let url = fileURL(for: location.id),
+              let data = try? Data(contentsOf: url),
+              let weather = try? JSONDecoder().decode(LocationWeather.self, from: data) else {
+            return nil
+        }
+        cache[location.id] = (weather, weather.current.fetchedAt)
+        return weather
+    }
+
+    private func fileURL(for id: UUID) -> URL? {
+        diskCacheURL?.appendingPathComponent("\(id.uuidString).json")
+    }
+
+    private func persist(_ weather: LocationWeather) {
+        guard let url = fileURL(for: weather.locationId),
+              let data = try? JSONEncoder().encode(weather) else { return }
+        try? data.write(to: url, options: .atomic)
     }
 
     func fetchHourlyForecast(for location: LocationDescriptor, hours: Int) async throws -> [HourlyForecast] {
