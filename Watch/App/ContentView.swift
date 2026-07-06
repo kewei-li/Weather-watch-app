@@ -33,20 +33,20 @@ struct ContentView: View {
             TabView {
                 overviewPage
                     .containerRelativeFrame(.vertical)
-                    .contentMargins(.top, cityIndicatorClearance, for: .scrollContent)
-                    .overlay(alignment: .top) { cityPageIndicator }
+                    .contentMargins(.bottom, cityIndicatorClearance, for: .scrollContent)
+                    .overlay(alignment: .bottom) { cityPageIndicator }
                     .accessibilityLabel(String(localized: "Overview"))
 
                 hourlyPage
                     .containerRelativeFrame(.vertical)
-                    .contentMargins(.top, cityIndicatorClearance, for: .scrollContent)
-                    .overlay(alignment: .top) { cityPageIndicator }
+                    .contentMargins(.bottom, cityIndicatorClearance, for: .scrollContent)
+                    .overlay(alignment: .bottom) { cityPageIndicator }
                     .accessibilityLabel(String(localized: "Hourly Forecast"))
 
                 dailyPage
                     .containerRelativeFrame(.vertical)
-                    .contentMargins(.top, cityIndicatorClearance, for: .scrollContent)
-                    .overlay(alignment: .top) { cityPageIndicator }
+                    .contentMargins(.bottom, cityIndicatorClearance, for: .scrollContent)
+                    .overlay(alignment: .bottom) { cityPageIndicator }
                     .accessibilityLabel(String(localized: "7-Day Forecast"))
 
                 mapPage
@@ -160,23 +160,23 @@ struct ContentView: View {
     }
 
     /// Horizontal city indicator (discoverability affordance for the swipe =
-    /// switch-city interaction). Overlaid TOP-CENTER on the three weather content
-    /// pages only, and only with more than one saved city. Deliberately distinct
-    /// from the system `.verticalPage` dots on the right edge: a centered
-    /// horizontal row, current index emphasized. Non-interactive so it never
-    /// competes with the paging container or the horizontal swipe gesture
+    /// switch-city interaction). Overlaid BOTTOM-CENTER on the three weather
+    /// content pages only, and only with more than one saved city. Deliberately
+    /// distinct from the system `.verticalPage` dots on the right edge: a
+    /// centered horizontal row, current index emphasized. Non-interactive so it
+    /// never competes with the paging container or the horizontal swipe gesture
     /// (PRD §5.1); the Locations list is the VoiceOver alternative (WCAG 2.5.1).
     @ViewBuilder
     private var cityPageIndicator: some View {
         if locations.count > 1 {
             CityPageIndicator(count: locations.count, currentIndex: selectedLocationIndex)
-                .padding(.top, Spacing.xxs)
+                .padding(.bottom, Spacing.xxs)
         }
     }
 
-    /// Top inset reserved on the weather content pages so their first element
-    /// (the alert banner / page title) clears the overlaid city indicator
-    /// instead of butting against it. Only reserved when the indicator shows.
+    /// Bottom inset reserved on the weather content pages so their last element
+    /// (the data-timestamp footer) clears the overlaid city indicator instead
+    /// of butting against it. Only reserved when the indicator shows.
     private var cityIndicatorClearance: CGFloat {
         locations.count > 1 ? Spacing.md : 0
     }
