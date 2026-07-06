@@ -69,3 +69,16 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.fable.weather.tests
         GENERATE_INFOPLIST_FILE: true
+
+  WatchUITests:
+    type: bundle.ui-testing
+    platform: watchOS
+    sources:
+      - Watch/UITests
+    dependencies:
+      - target: Watch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fable.weather.uitests
+        TEST_TARGET_NAME: Watch
+        GENERATE_INFOPLIST_FILE: true

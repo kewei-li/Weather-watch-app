@@ -81,8 +81,6 @@ struct DayDetailView: View {
     }
 
     private var dayLabel: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "EEEE, MMM d"
-        return formatter.string(from: day.date)
+        DateFormatting.longDay(day.date)
     }
 }

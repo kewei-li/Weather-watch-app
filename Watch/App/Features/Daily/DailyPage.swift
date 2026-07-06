@@ -62,8 +62,27 @@ struct DailyRow: View {
     let globalMax: Double
     let currentTemp: Double?
     @Environment(PreferencesManager.self) private var preferences
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .caption) private var dropIconSize: CGFloat = 7
 
     var body: some View {
+        // At accessibility Dynamic Type sizes (AX1-AX5) the fixed-width columns of
+        // the compact row cause scaled text to clip; reflow vertically instead so
+        // nothing truncates (PRD §5.3 rule 2 / WCAG 1.4.10).
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                accessibilityLayout
+            } else {
+                compactLayout
+            }
+        }
+        .padding(.vertical, Spacing.sm)
+        .padding(.horizontal, Spacing.pageLeading)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(accessibilityLabelText)
+    }
+
+    private var compactLayout: some View {
         HStack(spacing: Spacing.sm) {
             Text(dayLabel)
                 .typeScale(.caption)
@@ -75,7 +94,7 @@ struct DailyRow: View {
             if day.precipitationProbability >= 0.3 {
                 HStack(spacing: 1) {
                     Image(systemName: "drop.fill")
-                        .font(.system(size: 7))
+                        .font(.system(size: dropIconSize))
                         .foregroundStyle(Palette.precipBlue)
                     Text("\(Int(day.precipitationProbability * 100))")
                         .typeScale(.micro)
@@ -109,17 +128,59 @@ struct DailyRow: View {
                 .foregroundStyle(Palette.textPrimary)
                 .frame(width: 28, alignment: .leading)
         }
-        .padding(.vertical, Spacing.sm)
-        .padding(.horizontal, Spacing.pageLeading)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(dayLabel), \(day.dayCondition.description), high \(UnitFormatter.shared.formatTemperature(day.highTemperatureCelsius, unit: preferences.temperatureUnit)), low \(UnitFormatter.shared.formatTemperature(day.lowTemperatureCelsius, unit: preferences.temperatureUnit))\(day.precipitationProbability >= 0.3 ? ", \(Int(day.precipitationProbability * 100)) percent precipitation" : "")")
+    }
+
+    // Stacked layout for accessibility sizes: day label, then condition, then the
+    // low/high temperatures and precipitation — no fixed column widths, so text
+    // wraps rather than truncating. The temperature range bar is omitted here to
+    // keep the tall layout legible at very large sizes.
+    private var accessibilityLayout: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text(dayLabel)
+                .typeScale(.caption)
+                .foregroundStyle(isToday ? Palette.textPrimary : Palette.textSecondary)
+
+            HStack(spacing: Spacing.sm) {
+                WeatherIcon(symbolName: day.dayCondition.sfSymbol, size: .small)
+                Text(day.dayCondition.description)
+                    .typeScale(.caption)
+                    .foregroundStyle(Palette.textSecondary)
+            }
+
+            HStack(spacing: Spacing.sm) {
+                Text(UnitFormatter.shared.formatTemperature(day.lowTemperatureCelsius, unit: preferences.temperatureUnit))
+                    .typeScale(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(Palette.textTertiary)
+
+                Text(UnitFormatter.shared.formatTemperature(day.highTemperatureCelsius, unit: preferences.temperatureUnit))
+                    .typeScale(.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(Palette.textPrimary)
+
+                if day.precipitationProbability >= 0.3 {
+                    HStack(spacing: 1) {
+                        Image(systemName: "drop.fill")
+                            .font(.system(size: dropIconSize))
+                            .foregroundStyle(Palette.precipBlue)
+                        Text("\(Int(day.precipitationProbability * 100))")
+                            .typeScale(.micro)
+                            .monospacedDigit()
+                            .foregroundStyle(Palette.precipBlue)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var accessibilityLabelText: String {
+        "\(dayLabel), \(day.dayCondition.description), high \(UnitFormatter.shared.formatTemperature(day.highTemperatureCelsius, unit: preferences.temperatureUnit)), low \(UnitFormatter.shared.formatTemperature(day.lowTemperatureCelsius, unit: preferences.temperatureUnit))\(day.precipitationProbability >= 0.3 ? ", \(Int(day.precipitationProbability * 100)) percent precipitation" : "")"
     }
 
     private var dayLabel: String {
         if isToday { return "Today" }
-        let formatter = DateFormatter()
-        formatter.dateFormat = "EEE"
-        return formatter.string(from: day.date)
+        return DateFormatting.weekday(day.date)
     }
 }
 

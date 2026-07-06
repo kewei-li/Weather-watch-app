@@ -86,7 +86,7 @@ struct OverviewPage: View {
         HStack(spacing: Spacing.md) {
             ForEach(hours) { hour in
                 VStack(spacing: Spacing.xs) {
-                    Text(hourLabel(hour.date))
+                    Text(DateFormatting.hour(hour.date))
                         .typeScale(.micro)
                         .foregroundStyle(Palette.textTertiary)
                     WeatherIcon(symbolName: hour.condition.sfSymbol, size: .small)
@@ -101,11 +101,5 @@ struct OverviewPage: View {
                 .accessibilityElement(children: .combine)
             }
         }
-    }
-
-    private func hourLabel(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "ha"
-        return formatter.string(from: date).lowercased()
     }
 }

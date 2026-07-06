@@ -16,7 +16,15 @@ import WidgetKit
 
 // MARK: - Timeline Entry
 
-struct WeatherEntry: TimelineEntry, Sendable {
+// Note: this type is intentionally NOT declared `Sendable`. WidgetKit's
+// `TimelineEntryRelevance` is not `Sendable` (WidgetKit ships as a Swift 5
+// module), and none of `TimelineEntry`/`TimelineProvider`/`Timeline`/
+// `StaticConfiguration` require the entry to be `Sendable` — the provider's
+// completion handlers are `@preconcurrency @Sendable` and receive locally
+// built values by argument, which crosses no isolation boundary. Adding a
+// stored `relevance` while keeping `Sendable` would require `@unchecked`,
+// which is disallowed, so the unnecessary conformance is dropped instead.
+struct WeatherEntry: TimelineEntry {
     let date: Date
     let locationName: String
     let temperatureCelsius: Double
@@ -26,10 +34,15 @@ struct WeatherEntry: TimelineEntry, Sendable {
     let conditionSymbol: String
     /// 0.0 ... 1.0
     let precipitationProbability: Double
+    /// Smart Stack relevance signal (PRD §6.8). Higher when precipitation is
+    /// likely, so wet-weather entries are promoted above calm ones. `nil` would
+    /// fall back to the system's default (unranked) relevance.
+    let relevance: TimelineEntryRelevance?
 
     /// Mock conditions: 22.2 C (72 F), partly cloudy, H 25 C / L 15 C, 40% precip.
     static func mock(date: Date, temperatureDelta: Double = 0) -> WeatherEntry {
-        WeatherEntry(
+        let precipitationProbability = 0.4
+        return WeatherEntry(
             date: date,
             locationName: "San Francisco",
             temperatureCelsius: 22.2 + temperatureDelta,
@@ -37,8 +50,18 @@ struct WeatherEntry: TimelineEntry, Sendable {
             lowTemperatureCelsius: 15,
             conditionName: "Partly Cloudy",
             conditionSymbol: "cloud.sun.fill",
-            precipitationProbability: 0.4
+            precipitationProbability: precipitationProbability,
+            relevance: Self.relevance(forPrecipitationProbability: precipitationProbability)
         )
+    }
+
+    /// Maps a precipitation probability (0...1) to a Smart Stack relevance whose
+    /// score rises with the chance of precipitation — imminent wet weather
+    /// outranks calm entries. The modest one-hour duration keeps the boost brief
+    /// so a stale high score does not linger on the Smart Stack.
+    static func relevance(forPrecipitationProbability probability: Double) -> TimelineEntryRelevance {
+        let score = Float(min(max(probability, 0), 1))
+        return TimelineEntryRelevance(score: score, duration: 60 * 60)
     }
 }
 
@@ -87,6 +110,9 @@ struct WeatherTimelineProvider: TimelineProvider {
             }
             return .mock(date: entryDate, temperatureDelta: delta)
         }
+        // Each entry carries a precipitation-based `relevance` (see
+        // WeatherEntry.mock / .relevance(forPrecipitationProbability:)), so the
+        // Smart Stack can promote the widget when wet weather is imminent.
         completion(Timeline(entries: entries, policy: .atEnd))
     }
 }

@@ -325,9 +325,7 @@ struct MapPreviewPage: View {
     }
 
     private var dataTimeString: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "HH:mm"
-        return formatter.string(from: dataTimestamp)
+        DateFormatting.clock(dataTimestamp)
     }
 
     private var emptyState: some View {

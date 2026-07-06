@@ -74,9 +74,46 @@ struct RootView: View {
         case .light:
             resolvedScheme = .light
         case .auto:
-            // Approximation of sunrise/sunset until solar calc lands with F6 data.
-            let hour = Calendar.current.component(.hour, from: Date())
-            resolvedScheme = (hour >= 7 && hour < 19) ? .light : .dark
+            resolvedScheme = autoScheme(for: manager.preferences)
         }
+    }
+
+    /// Resolves the "auto" theme from the current location's real sunrise and
+    /// sunset (PRD F7): light while the sun is up, dark otherwise. Only invoked
+    /// on foreground entry, so the day/night flip never happens mid-use.
+    private func autoScheme(for preferences: UserPreferences) -> ColorScheme {
+        let now = Date()
+        if let location = currentLocation(preferences: preferences),
+           let sun = SolarCalculator.sunTimes(
+               latitude: location.latitude,
+               longitude: location.longitude,
+               date: now
+           ) {
+            return (now >= sun.sunrise && now < sun.sunset) ? .light : .dark
+        }
+        // Documented fallback: a fixed 7–19 hour heuristic used when there is no
+        // saved location yet, or when the sun never crosses the horizon (polar
+        // day/night, where SolarCalculator returns nil).
+        let hour = Calendar.current.component(.hour, from: now)
+        return (hour >= 7 && hour < 19) ? .light : .dark
+    }
+
+    /// The location whose weather the watch is currently showing: the
+    /// last-viewed location if it still exists, otherwise the first non-deleted
+    /// saved location by sort order.
+    private func currentLocation(preferences: UserPreferences) -> SavedLocation? {
+        let descriptor = FetchDescriptor<SavedLocation>(
+            predicate: #Predicate { !$0.isTombstoned },
+            sortBy: [SortDescriptor(\.sortOrder)]
+        )
+        guard let locations = try? modelContext.fetch(descriptor),
+              !locations.isEmpty else {
+            return nil
+        }
+        if let lastId = preferences.lastViewedLocationId,
+           let match = locations.first(where: { $0.id == lastId }) {
+            return match
+        }
+        return locations.first
     }
 }

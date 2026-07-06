@@ -8,6 +8,9 @@ struct LocationsPage: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(SyncCoordinator.self) private var syncCoordinator
     @State private var showAddLocation = false
+    /// Scales the current-location marker with Dynamic Type instead of pinning
+    /// it to a fixed 11 pt (M3): base 11 pt, tracking the `.caption` text style.
+    @ScaledMetric(relativeTo: .caption) private var currentLocationIconSize: CGFloat = 11
 
     private let locationStore = LocationStore()
 
@@ -44,7 +47,7 @@ struct LocationsPage: View {
             HStack(spacing: Spacing.sm) {
                 if location.isCurrentLocation {
                     Image(systemName: "location.fill")
-                        .font(.system(size: 11))
+                        .font(.system(size: currentLocationIconSize))
                         .foregroundStyle(Palette.textTertiary)
                 }
 
