@@ -153,15 +153,15 @@ struct FullScreenMapView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(mapAccessibilityLabel)
-        .accessibilityValue("Zoom \(Self.zoomLabels[zoomDetent])")
+        .accessibilityValue(String(localized: "Zoom \(Self.zoomLabels[zoomDetent])"))
         // WCAG 2.5.7: non-drag alternatives for pan, zoom and recenter.
-        .accessibilityAction(named: "Pan North") { pan(.north) }
-        .accessibilityAction(named: "Pan South") { pan(.south) }
-        .accessibilityAction(named: "Pan East") { pan(.east) }
-        .accessibilityAction(named: "Pan West") { pan(.west) }
-        .accessibilityAction(named: "Zoom In") { zoomIn() }
-        .accessibilityAction(named: "Zoom Out") { zoomOut() }
-        .accessibilityAction(named: "Recenter") { recenter() }
+        .accessibilityAction(named: String(localized: "Pan North")) { pan(.north) }
+        .accessibilityAction(named: String(localized: "Pan South")) { pan(.south) }
+        .accessibilityAction(named: String(localized: "Pan East")) { pan(.east) }
+        .accessibilityAction(named: String(localized: "Pan West")) { pan(.west) }
+        .accessibilityAction(named: String(localized: "Zoom In")) { zoomIn() }
+        .accessibilityAction(named: String(localized: "Zoom Out")) { zoomOut() }
+        .accessibilityAction(named: String(localized: "Recenter")) { recenter() }
         .accessibilityAdjustableAction { direction in
             switch direction {
             case .increment: zoomIn()
@@ -178,12 +178,12 @@ struct FullScreenMapView: View {
     }
 
     private var mapAccessibilityLabel: String {
-        var label = "Weather map, \(selectedLayer.displayName) layer"
+        var label = String(localized: "Weather map, \(selectedLayer.displayName) layer")
         if let location {
-            label += ", centered near \(location.displayName)"
+            label += String(localized: ", centered near \(location.displayName)")
         }
         if !selectedLayer.mockHasData {
-            label += ", no data for this area"
+            label += String(localized: ", no data for this area")
         }
         return label
     }
@@ -198,9 +198,9 @@ struct FullScreenMapView: View {
         }
         .buttonStyle(.plain)
         .contentShape(Circle())
-        .accessibilityLabel("Map layer")
+        .accessibilityLabel(String(localized: "Map layer"))
         .accessibilityValue(selectedLayer.displayName)
-        .accessibilityHint("Chooses the weather data layer")
+        .accessibilityHint(String(localized: "Chooses the weather data layer"))
     }
 
     private var recenterButton: some View {
@@ -211,8 +211,8 @@ struct FullScreenMapView: View {
         }
         .buttonStyle(.plain)
         .contentShape(Circle())
-        .accessibilityLabel("Recenter map")
-        .accessibilityHint("Returns the map to \(location?.displayName ?? "the selected location")")
+        .accessibilityLabel(String(localized: "Recenter map"))
+        .accessibilityHint(String(localized: "Returns the map to \(location?.displayName ?? String(localized: "the selected location"))"))
     }
 
     /// Circular control affordance floated over the map. Uses the background

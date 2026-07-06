@@ -31,23 +31,23 @@ struct ContentView: View {
             TabView {
                 overviewPage
                     .containerRelativeFrame(.vertical)
-                    .accessibilityLabel("Overview")
+                    .accessibilityLabel(String(localized: "Overview"))
 
                 hourlyPage
                     .containerRelativeFrame(.vertical)
-                    .accessibilityLabel("Hourly Forecast")
+                    .accessibilityLabel(String(localized: "Hourly Forecast"))
 
                 dailyPage
                     .containerRelativeFrame(.vertical)
-                    .accessibilityLabel("7-Day Forecast")
+                    .accessibilityLabel(String(localized: "7-Day Forecast"))
 
                 mapPage
                     .containerRelativeFrame(.vertical)
-                    .accessibilityLabel("Weather Map")
+                    .accessibilityLabel(String(localized: "Weather Map"))
 
                 locationsPage
                     .containerRelativeFrame(.vertical)
-                    .accessibilityLabel("Locations")
+                    .accessibilityLabel(String(localized: "Locations"))
             }
             .tabViewStyle(.verticalPage)
             .toolbar {
@@ -56,7 +56,7 @@ struct ContentView: View {
                         SettingsView()
                     } label: {
                         Image(systemName: "gearshape")
-                            .accessibilityLabel("Settings")
+                            .accessibilityLabel(String(localized: "Settings"))
                     }
                 }
             }

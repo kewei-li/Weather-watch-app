@@ -22,11 +22,11 @@ enum MapLayer: String, CaseIterable, Identifiable, Sendable {
 
     var displayName: String {
         switch self {
-        case .radar: return "Radar"
-        case .temperature: return "Temperature"
-        case .uv: return "UV"
-        case .aqi: return "AQI"
-        case .pollen: return "Pollen"
+        case .radar: return String(localized: "Radar")
+        case .temperature: return String(localized: "Temperature")
+        case .uv: return String(localized: "UV")
+        case .aqi: return String(localized: "AQI")
+        case .pollen: return String(localized: "Pollen")
         }
     }
 
@@ -120,7 +120,7 @@ struct MapPreviewPage: View {
                         .padding(.leading, Spacing.pageLeading)
 
                     if !selectedLayer.mockHasData {
-                        SecondaryText("No data for this area", scale: .caption)
+                        SecondaryText(String(localized: "No data for this area"), scale: .caption)
                             .padding(.leading, Spacing.pageLeading)
                     }
 
@@ -168,9 +168,9 @@ struct MapPreviewPage: View {
         .buttonStyle(.plain)
         .contentShape(Capsule())
         .padding(.leading, Spacing.pageLeading)
-        .accessibilityLabel("Map layer")
+        .accessibilityLabel(String(localized: "Map layer"))
         .accessibilityValue(selectedLayer.displayName)
-        .accessibilityHint("Chooses the weather data layer")
+        .accessibilityHint(String(localized: "Chooses the weather data layer"))
     }
 
     private var layerSelectionBinding: Binding<MapLayer> {
@@ -236,7 +236,7 @@ struct MapPreviewPage: View {
         // FullScreenMapView.mapElement and AlertBannerView/AlertCenterView.
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(mapAccessibilityLabel)
-        .accessibilityHint("Opens the full-screen interactive map")
+        .accessibilityHint(String(localized: "Opens the full-screen interactive map"))
     }
 
     private func previewCamera(for location: SavedLocation) -> MapCameraPosition {
@@ -255,9 +255,9 @@ struct MapPreviewPage: View {
     }
 
     private var mapAccessibilityLabel: String {
-        var label = "Weather map, \(selectedLayer.displayName) layer, data as of \(dataTimeString)"
+        var label = String(localized: "Weather map, \(selectedLayer.displayName) layer, data as of \(dataTimeString)")
         if !selectedLayer.mockHasData {
-            label += ", no data for this area"
+            label += String(localized: ", no data for this area")
         }
         return label
     }
@@ -274,7 +274,7 @@ struct MapPreviewPage: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(
-            "Legend: \(selectedLayer.legendLabels.joined(separator: ", "))"
+            String(localized: "Legend: \(selectedLayer.legendLabels.joined(separator: ", "))")
         )
     }
 

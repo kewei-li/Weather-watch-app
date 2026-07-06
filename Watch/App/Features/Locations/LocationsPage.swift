@@ -57,7 +57,9 @@ struct LocationsPage: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .accessibilityLabel("\(location.displayName)\(location.isCurrentLocation ? ", current location" : "")")
+        .accessibilityLabel(location.isCurrentLocation
+            ? String(localized: "\(location.displayName), current location")
+            : location.displayName)
         .accessibilityAddTraits(locations.firstIndex(where: { $0.id == location.id }) == selectedIndex ? .isSelected : [])
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
             if !location.isCurrentLocation {
@@ -68,7 +70,7 @@ struct LocationsPage: View {
                 }
             }
         }
-        .accessibilityAction(named: "Delete") {
+        .accessibilityAction(named: String(localized: "Delete")) {
             if !location.isCurrentLocation {
                 deleteLocation(location)
             }
@@ -90,7 +92,9 @@ struct LocationsPage: View {
             }
         }
         .disabled(!canAdd)
-        .accessibilityLabel(canAdd ? "Add location" : "Add location, free version supports up to \(Entitlements.maxFreeLocations) locations")
+        .accessibilityLabel(canAdd
+            ? String(localized: "Add location")
+            : String(localized: "Add location, free version supports up to \(Entitlements.maxFreeLocations) locations"))
 
         if !canAdd {
             Text("Free version: \(Entitlements.maxFreeLocations) locations max")

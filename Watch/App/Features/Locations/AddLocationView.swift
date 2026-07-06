@@ -22,7 +22,7 @@ struct AddLocationView: View {
                 TextField("Search city", text: $searchText)
                     .textFieldStyle(.plain)
                     .padding(.horizontal, Spacing.pageLeading)
-                    .accessibilityLabel("Search for a city")
+                    .accessibilityLabel(String(localized: "Search for a city"))
 
                 if isSearching {
                     ProgressView()

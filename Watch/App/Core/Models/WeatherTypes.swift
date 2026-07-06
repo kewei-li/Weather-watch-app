@@ -16,18 +16,18 @@ enum WeatherCondition: String, Codable, Sendable {
 
     var description: String {
         switch self {
-        case .clear: return "Clear"
-        case .partlyCloudy: return "Partly Cloudy"
-        case .cloudy: return "Cloudy"
-        case .rain: return "Rain"
-        case .heavyRain: return "Heavy Rain"
-        case .snow: return "Snow"
-        case .heavySnow: return "Heavy Snow"
-        case .thunderstorm: return "Thunderstorm"
-        case .fog: return "Fog"
-        case .haze: return "Haze"
-        case .windy: return "Windy"
-        case .sleet: return "Sleet"
+        case .clear: return String(localized: "Clear")
+        case .partlyCloudy: return String(localized: "Partly Cloudy")
+        case .cloudy: return String(localized: "Cloudy")
+        case .rain: return String(localized: "Rain")
+        case .heavyRain: return String(localized: "Heavy Rain")
+        case .snow: return String(localized: "Snow")
+        case .heavySnow: return String(localized: "Heavy Snow")
+        case .thunderstorm: return String(localized: "Thunderstorm")
+        case .fog: return String(localized: "Fog")
+        case .haze: return String(localized: "Haze")
+        case .windy: return String(localized: "Windy")
+        case .sleet: return String(localized: "Sleet")
         }
     }
 

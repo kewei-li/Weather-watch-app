@@ -139,13 +139,13 @@ struct HourlyPage: View {
 
     private var chartAccessibilitySummary: String {
         guard let first = visibleHours.first, let last = visibleHours.last else {
-            return "No hourly data available"
+            return String(localized: "No hourly data available")
         }
         let tempUnit = preferences.temperatureUnit
         let lowTemp = visibleHours.map(\.temperatureCelsius).min() ?? 0
         let highTemp = visibleHours.map(\.temperatureCelsius).max() ?? 0
         let maxPrecip = visibleHours.map(\.precipitationProbability).max() ?? 0
-        return "Hourly forecast from \(shortHourLabel(first.date)) to \(shortHourLabel(last.date)). Temperature ranges from \(UnitFormatter.shared.formatTemperature(lowTemp, unit: tempUnit)) to \(UnitFormatter.shared.formatTemperature(highTemp, unit: tempUnit)). Maximum precipitation probability \(Int(maxPrecip * 100)) percent."
+        return String(localized: "Hourly forecast from \(shortHourLabel(first.date)) to \(shortHourLabel(last.date)). Temperature ranges from \(UnitFormatter.shared.formatTemperature(lowTemp, unit: tempUnit)) to \(UnitFormatter.shared.formatTemperature(highTemp, unit: tempUnit)). Maximum precipitation probability \(Int(maxPrecip * 100)) percent.")
     }
 }
 
@@ -178,7 +178,7 @@ struct HourlyRow: View {
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("\(hourLabel), \(hour.condition.description), \(UnitFormatter.shared.formatTemperature(hour.temperatureCelsius, unit: temperatureUnit)), \(Int(hour.precipitationProbability * 100)) percent precipitation")
+            .accessibilityLabel(String(localized: "\(hourLabel), \(hour.condition.description), \(UnitFormatter.shared.formatTemperature(hour.temperatureCelsius, unit: temperatureUnit)), \(Int(hour.precipitationProbability * 100)) percent precipitation"))
 
             if isExpanded {
                 expandedDetail
@@ -257,14 +257,14 @@ struct HourlyRow: View {
 
     private var expandedDetail: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            detailRow("Feels like", value: UnitFormatter.shared.formatTemperature(
+            detailRow(String(localized: "Feels like"), value: UnitFormatter.shared.formatTemperature(
                 hour.feelsLikeCelsius, unit: temperatureUnit
             ))
-            detailRow("Precipitation", value: String(format: "%.1f mm", hour.precipitationAmountMM))
-            detailRow("Wind", value: UnitFormatter.shared.formatWindSpeed(
+            detailRow(String(localized: "Precipitation"), value: String(format: "%.1f mm", hour.precipitationAmountMM))
+            detailRow(String(localized: "Wind"), value: UnitFormatter.shared.formatWindSpeed(
                 hour.windSpeedMPS, unit: .system
             ))
-            detailRow("Humidity", value: "\(Int(hour.humidity * 100))%")
+            detailRow(String(localized: "Humidity"), value: "\(Int(hour.humidity * 100))%")
         }
         .padding(.bottom, Spacing.sm)
         .padding(.leading, Spacing.xl)

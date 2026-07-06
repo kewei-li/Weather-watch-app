@@ -33,6 +33,7 @@
 		58EEC3DA5E1516DB802775F2 /* AccessibilityAuditUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539DBC4BAC9125CA992C2A53 /* AccessibilityAuditUITests.swift */; };
 		5D63A2F0AE4A6D78055C9928 /* SolarCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A421B831222761C12E5B9D4 /* SolarCalculatorTests.swift */; };
 		5EE82F6BDFF87C3BED3E3AE6 /* DateFormatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 703DF2E022AE7463A3A2ACAC /* DateFormatting.swift */; };
+		6348B00E1DA0AD6F1D776571 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0178F63E3DADA4EC69EAD029 /* Localizable.xcstrings */; };
 		6857EEC52D11E216CCC5306F /* DebugScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E3BE10B3FC42EFE1955C36 /* DebugScreens.swift */; };
 		6883C20C045DD78893C51FA3 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F58B2BCDD486BF24FE1A1F5 /* ContentView.swift */; };
 		6B12341AAD177DAF16F93880 /* LocationStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 278FBAA4D0655067026A7996 /* LocationStoreTests.swift */; };
@@ -102,6 +103,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0178F63E3DADA4EC69EAD029 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		05F23149A42DEF22D0547466 /* WatchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WatchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		096E469227431B85FFD3DDCC /* WeatherWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherWidgets.swift; sourceTree = "<group>"; };
 		0A27AB2A9AB3AF131D9BD6C3 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
@@ -320,6 +322,7 @@
 			isa = PBXGroup;
 			children = (
 				43CC118A21AB19EF4D194637 /* Assets.xcassets */,
+				0178F63E3DADA4EC69EAD029 /* Localizable.xcstrings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -492,6 +495,7 @@
 			knownRegions = (
 				Base,
 				en,
+				"zh-Hans",
 			);
 			mainGroup = 7453198E69A6B633B9810317;
 			minimizedProjectReferenceProxies = 1;
@@ -514,6 +518,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A0CA090E50F3E0433613A591 /* Assets.xcassets in Resources */,
+				6348B00E1DA0AD6F1D776571 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

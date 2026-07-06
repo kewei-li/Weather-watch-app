@@ -48,10 +48,10 @@ struct DailyPage: View {
 
     private var accessibilitySummary: String {
         let tempUnit = preferences.temperatureUnit
-        guard let first = weather.daily.first else { return "No forecast data" }
+        guard let first = weather.daily.first else { return String(localized: "No forecast data") }
         let highStr = UnitFormatter.shared.formatTemperature(first.highTemperatureCelsius, unit: tempUnit)
         let lowStr = UnitFormatter.shared.formatTemperature(first.lowTemperatureCelsius, unit: tempUnit)
-        return "7-day forecast. Today: high \(highStr), low \(lowStr), \(first.dayCondition.description)."
+        return String(localized: "7-day forecast. Today: high \(highStr), low \(lowStr), \(first.dayCondition.description).")
     }
 }
 
@@ -175,11 +175,17 @@ struct DailyRow: View {
     }
 
     private var accessibilityLabelText: String {
-        "\(dayLabel), \(day.dayCondition.description), high \(UnitFormatter.shared.formatTemperature(day.highTemperatureCelsius, unit: preferences.temperatureUnit)), low \(UnitFormatter.shared.formatTemperature(day.lowTemperatureCelsius, unit: preferences.temperatureUnit))\(day.precipitationProbability >= 0.3 ? ", \(Int(day.precipitationProbability * 100)) percent precipitation" : "")"
+        let highStr = UnitFormatter.shared.formatTemperature(day.highTemperatureCelsius, unit: preferences.temperatureUnit)
+        let lowStr = UnitFormatter.shared.formatTemperature(day.lowTemperatureCelsius, unit: preferences.temperatureUnit)
+        var label = String(localized: "\(dayLabel), \(day.dayCondition.description), high \(highStr), low \(lowStr)")
+        if day.precipitationProbability >= 0.3 {
+            label += String(localized: ", \(Int(day.precipitationProbability * 100)) percent precipitation")
+        }
+        return label
     }
 
     private var dayLabel: String {
-        if isToday { return "Today" }
+        if isToday { return String(localized: "Today") }
         return DateFormatting.weekday(day.date)
     }
 }

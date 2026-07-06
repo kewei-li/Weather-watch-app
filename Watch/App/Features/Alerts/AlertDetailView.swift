@@ -16,9 +16,9 @@ struct AlertDetailView: View {
 
                 severityChip
 
-                detailRow("Effective", value: timestamp(alert.effective))
-                detailRow("Expires", value: timestamp(alert.expires))
-                detailRow("Location", value: alert.locationName)
+                detailRow(String(localized: "Effective"), value: timestamp(alert.effective))
+                detailRow(String(localized: "Expires"), value: timestamp(alert.expires))
+                detailRow(String(localized: "Location"), value: alert.locationName)
 
                 Text("Issued by \(alert.issuer)")
                     .typeScale(.caption)
@@ -62,14 +62,31 @@ struct AlertDetailView: View {
             .padding(.horizontal, Spacing.sm)
             .padding(.vertical, Spacing.xxs)
             .background(alert.severity.bannerColor, in: Capsule())
-            .accessibilityLabel("Severity: \(alert.severity.displayName)")
+            .accessibilityLabel(String(localized: "Severity: \(alert.severity.displayName)"))
     }
 
     private var lightningLine: String? {
         guard alert.kind == .lightning,
               let distance = alert.distanceMiles,
               let direction = alert.compassDirection else { return nil }
-        return "Nearest strike: \(UnitFormatter.shared.formatDistance(distance)) \(direction)"
+        return String(localized: "Nearest strike: \(UnitFormatter.shared.formatDistance(distance)) \(Self.localizedCompass(direction))")
+    }
+
+    /// Localizes a hardcoded English compass word (e.g. `"southwest"`) so the
+    /// lightning-distance line reads in the user's language. Unknown values are
+    /// passed through unchanged.
+    private static func localizedCompass(_ direction: String) -> String {
+        switch direction.lowercased() {
+        case "north": return String(localized: "north")
+        case "south": return String(localized: "south")
+        case "east": return String(localized: "east")
+        case "west": return String(localized: "west")
+        case "northeast": return String(localized: "northeast")
+        case "northwest": return String(localized: "northwest")
+        case "southeast": return String(localized: "southeast")
+        case "southwest": return String(localized: "southwest")
+        default: return direction
+        }
     }
 
     private func detailRow(_ label: String, value: String) -> some View {
@@ -97,6 +114,6 @@ struct AlertDetailView: View {
 enum AlertAccessibility {
     @MainActor
     static func announceCleared() {
-        AccessibilityNotification.Announcement("Alerts cleared").post()
+        AccessibilityNotification.Announcement(String(localized: "Alerts cleared")).post()
     }
 }

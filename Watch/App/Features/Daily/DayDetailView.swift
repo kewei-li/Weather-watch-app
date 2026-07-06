@@ -34,11 +34,11 @@ struct DayDetailView: View {
                     .foregroundStyle(Palette.textPrimary)
             }
 
-            detailRow("High", value: UnitFormatter.shared.formatTemperature(
+            detailRow(String(localized: "High"), value: UnitFormatter.shared.formatTemperature(
                 day.highTemperatureCelsius, unit: preferences.temperatureUnit
             ))
-            detailRow("Precipitation", value: "\(Int(day.dayPrecipProbability * 100))%")
-            detailRow("Wind", value: UnitFormatter.shared.formatWindSpeed(
+            detailRow(String(localized: "Precipitation"), value: "\(Int(day.dayPrecipProbability * 100))%")
+            detailRow(String(localized: "Wind"), value: UnitFormatter.shared.formatWindSpeed(
                 day.dayWindSpeedMPS, unit: preferences.windSpeedUnit
             ))
         }
@@ -57,11 +57,11 @@ struct DayDetailView: View {
                     .foregroundStyle(Palette.textPrimary)
             }
 
-            detailRow("Low", value: UnitFormatter.shared.formatTemperature(
+            detailRow(String(localized: "Low"), value: UnitFormatter.shared.formatTemperature(
                 day.lowTemperatureCelsius, unit: preferences.temperatureUnit
             ))
-            detailRow("Precipitation", value: "\(Int(day.nightPrecipProbability * 100))%")
-            detailRow("Wind", value: UnitFormatter.shared.formatWindSpeed(
+            detailRow(String(localized: "Precipitation"), value: "\(Int(day.nightPrecipProbability * 100))%")
+            detailRow(String(localized: "Wind"), value: UnitFormatter.shared.formatWindSpeed(
                 day.nightWindSpeedMPS, unit: preferences.windSpeedUnit
             ))
         }

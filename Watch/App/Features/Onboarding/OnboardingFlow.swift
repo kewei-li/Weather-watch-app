@@ -110,7 +110,7 @@ struct WelcomeStep: View {
 
             Button("Get Started", action: onContinue)
                 .frame(maxWidth: .infinity)
-                .accessibilityLabel("Get started with Weather setup")
+                .accessibilityLabel(String(localized: "Get started with Weather setup"))
         }
         .padding(.horizontal, Spacing.pageLeading)
     }
@@ -297,7 +297,7 @@ struct CompleteStep: View {
 
             Button("Start", action: onFinish)
                 .frame(maxWidth: .infinity)
-                .accessibilityLabel("Start using Weather")
+                .accessibilityLabel(String(localized: "Start using Weather"))
         }
         .padding(.horizontal, Spacing.pageLeading)
     }

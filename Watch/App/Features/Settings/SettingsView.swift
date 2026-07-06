@@ -42,7 +42,7 @@ struct SettingsView: View {
             Text("\u{00B0}F").tag(TemperatureUnit.fahrenheit)
             Text("\u{00B0}C").tag(TemperatureUnit.celsius)
         }
-        .accessibilityLabel("Temperature unit")
+        .accessibilityLabel(String(localized: "Temperature unit"))
         .accessibilityValue(temperatureUnitLabel)
     }
 
@@ -52,7 +52,7 @@ struct SettingsView: View {
             Text("mph").tag(WindSpeedUnit.mph)
             Text("km/h").tag(WindSpeedUnit.kmh)
         }
-        .accessibilityLabel("Wind speed unit")
+        .accessibilityLabel(String(localized: "Wind speed unit"))
         .accessibilityValue(windSpeedUnitLabel)
     }
 
@@ -62,38 +62,38 @@ struct SettingsView: View {
             Text("Light").tag(AppTheme.light)
             Text("Auto").tag(AppTheme.auto)
         }
-        .accessibilityLabel("Appearance theme")
+        .accessibilityLabel(String(localized: "Appearance theme"))
         .accessibilityValue(themeLabel)
     }
 
     private var animationToggle: some View {
         Toggle("Weather effects", isOn: Bindable(preferences).weatherAnimationEnabled)
-            .accessibilityLabel("Weather animation effects")
-            .accessibilityValue(preferences.weatherAnimationEnabled ? "On" : "Off")
+            .accessibilityLabel(String(localized: "Weather animation effects"))
+            .accessibilityValue(preferences.weatherAnimationEnabled ? String(localized: "On") : String(localized: "Off"))
     }
 
     private var severeAlertsToggle: some View {
         Toggle("Severe weather alerts", isOn: alertPreferenceBinding(\.nwsSevereAlertsEnabled))
-            .accessibilityLabel("Severe weather alerts")
-            .accessibilityValue(preferences.preferences.nwsSevereAlertsEnabled ? "On" : "Off")
+            .accessibilityLabel(String(localized: "Severe weather alerts"))
+            .accessibilityValue(preferences.preferences.nwsSevereAlertsEnabled ? String(localized: "On") : String(localized: "Off"))
     }
 
     private var generalAlertsToggle: some View {
         Toggle("General weather alerts", isOn: alertPreferenceBinding(\.nwsGeneralAlertsEnabled))
-            .accessibilityLabel("General weather alerts")
-            .accessibilityValue(preferences.preferences.nwsGeneralAlertsEnabled ? "On" : "Off")
+            .accessibilityLabel(String(localized: "General weather alerts"))
+            .accessibilityValue(preferences.preferences.nwsGeneralAlertsEnabled ? String(localized: "On") : String(localized: "Off"))
     }
 
     private var lightningAlertsToggle: some View {
         Toggle("Lightning alerts", isOn: alertPreferenceBinding(\.lightningAlertsEnabled))
-            .accessibilityLabel("Lightning alerts")
-            .accessibilityValue(preferences.preferences.lightningAlertsEnabled ? "On" : "Off")
+            .accessibilityLabel(String(localized: "Lightning alerts"))
+            .accessibilityValue(preferences.preferences.lightningAlertsEnabled ? String(localized: "On") : String(localized: "Off"))
     }
 
     private var allClearToggle: some View {
         Toggle("All-clear notifications", isOn: alertPreferenceBinding(\.allClearNotificationsEnabled))
-            .accessibilityLabel("All-clear notifications")
-            .accessibilityValue(preferences.preferences.allClearNotificationsEnabled ? "On" : "Off")
+            .accessibilityLabel(String(localized: "All-clear notifications"))
+            .accessibilityValue(preferences.preferences.allClearNotificationsEnabled ? String(localized: "On") : String(localized: "Off"))
     }
 
     private func alertPreferenceBinding(
@@ -130,8 +130,8 @@ struct SettingsView: View {
             ) {
                 EmptyView()
             }
-            .accessibilityLabel("Lightning alert radius")
-            .accessibilityValue("\(preferences.preferences.lightningRadiusMiles) miles")
+            .accessibilityLabel(String(localized: "Lightning alert radius"))
+            .accessibilityValue(String(localized: "\(preferences.preferences.lightningRadiusMiles) miles"))
         }
     }
 
@@ -149,25 +149,25 @@ struct SettingsView: View {
 
     private var temperatureUnitLabel: String {
         switch preferences.temperatureUnit {
-        case .system: return "System default"
-        case .fahrenheit: return "Fahrenheit"
-        case .celsius: return "Celsius"
+        case .system: return String(localized: "System default")
+        case .fahrenheit: return String(localized: "Fahrenheit")
+        case .celsius: return String(localized: "Celsius")
         }
     }
 
     private var windSpeedUnitLabel: String {
         switch preferences.windSpeedUnit {
-        case .system: return "System default"
-        case .mph: return "Miles per hour"
-        case .kmh: return "Kilometers per hour"
+        case .system: return String(localized: "System default")
+        case .mph: return String(localized: "Miles per hour")
+        case .kmh: return String(localized: "Kilometers per hour")
         }
     }
 
     private var themeLabel: String {
         switch preferences.theme {
-        case .dark: return "Dark"
-        case .light: return "Light"
-        case .auto: return "Automatic"
+        case .dark: return String(localized: "Dark")
+        case .light: return String(localized: "Light")
+        case .auto: return String(localized: "Automatic")
         }
     }
 }

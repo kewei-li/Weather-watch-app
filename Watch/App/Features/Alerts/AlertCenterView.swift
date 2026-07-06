@@ -77,6 +77,6 @@ struct AlertCenterView: View {
     }
 
     private func rowAccessibilityLabel(for alert: WeatherAlert) -> String {
-        "\(alert.severity.displayName): \(alert.eventName), \(alert.locationName), until \(expiresLabel(for: alert))"
+        String(localized: "\(alert.severity.displayName): \(alert.eventName), \(alert.locationName), until \(expiresLabel(for: alert))")
     }
 }

@@ -44,7 +44,7 @@ struct OverviewPage: View {
         .typeScale(.largeTitle)
         .monospacedDigit()
         .foregroundStyle(Palette.textPrimary)
-        .accessibilityLabel("Current temperature \(UnitFormatter.shared.formatTemperature(weather.current.temperatureCelsius, unit: preferences.temperatureUnit))")
+        .accessibilityLabel(String(localized: "Current temperature \(UnitFormatter.shared.formatTemperature(weather.current.temperatureCelsius, unit: preferences.temperatureUnit))"))
     }
 
     private var conditionText: some View {

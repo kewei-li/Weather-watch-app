@@ -27,10 +27,10 @@ struct WeatherAlert: Identifiable, Sendable, Equatable {
 
         var displayName: String {
             switch self {
-            case .extreme: return "Extreme"
-            case .severe: return "Severe"
-            case .moderate: return "Moderate"
-            case .minor: return "Minor"
+            case .extreme: return String(localized: "Extreme")
+            case .severe: return String(localized: "Severe")
+            case .moderate: return String(localized: "Moderate")
+            case .minor: return String(localized: "Minor")
             }
         }
 
@@ -105,7 +105,7 @@ struct WeatherAlert: Identifiable, Sendable, Equatable {
     var eventName: String {
         switch kind {
         case .nws(let event): return event
-        case .lightning: return "Lightning Nearby"
+        case .lightning: return String(localized: "Lightning Nearby")
         }
     }
 
@@ -113,13 +113,13 @@ struct WeatherAlert: Identifiable, Sendable, Equatable {
     var recommendedAction: String {
         switch kind {
         case .lightning:
-            return "Move indoors or into a hard-topped vehicle. Wait 30 minutes after the last strike before resuming outdoor activity."
+            return String(localized: "Move indoors or into a hard-topped vehicle. Wait 30 minutes after the last strike before resuming outdoor activity.")
         case .nws:
             switch severity {
             case .extreme, .severe:
-                return "Take protective action now. Move to a safe location and follow guidance from local officials."
+                return String(localized: "Take protective action now. Move to a safe location and follow guidance from local officials.")
             case .moderate, .minor:
-                return "Stay aware of changing conditions and be prepared to act if they worsen."
+                return String(localized: "Stay aware of changing conditions and be prepared to act if they worsen.")
             }
         }
     }

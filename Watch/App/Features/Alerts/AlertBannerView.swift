@@ -23,7 +23,7 @@ struct AlertBannerView: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(accessibilityText(for: top))
             .accessibilityAddTraits(.isButton)
-            .accessibilityHint("Opens the alert center")
+            .accessibilityHint(String(localized: "Opens the alert center"))
         }
     }
 
@@ -49,8 +49,8 @@ struct AlertBannerView: View {
 
     private func accessibilityText(for top: WeatherAlert) -> String {
         if sortedAlerts.count > 1 {
-            return "\(top.severity.displayName) alert: \(top.eventName), 1 of \(sortedAlerts.count)"
+            return String(localized: "\(top.severity.displayName) alert: \(top.eventName), 1 of \(sortedAlerts.count)")
         }
-        return "\(top.severity.displayName) alert: \(top.eventName)"
+        return String(localized: "\(top.severity.displayName) alert: \(top.eventName)")
     }
 }
