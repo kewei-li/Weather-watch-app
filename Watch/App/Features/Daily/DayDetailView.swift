@@ -51,7 +51,7 @@ struct DayDetailView: View {
                 .foregroundStyle(Palette.textTertiary)
 
             HStack(spacing: Spacing.sm) {
-                WeatherIcon(symbolName: day.nightCondition.sfSymbol, size: .large)
+                WeatherIcon(symbolName: day.nightCondition.nightSFSymbol, size: .large)
                 Text(day.nightCondition.description)
                     .typeScale(.body)
                     .foregroundStyle(Palette.textPrimary)

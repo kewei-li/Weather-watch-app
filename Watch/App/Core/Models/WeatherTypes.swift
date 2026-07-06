@@ -31,6 +31,8 @@ enum WeatherCondition: String, Codable, Sendable {
         }
     }
 
+    /// Daytime icon (sun-based where applicable). Use `nightSFSymbol` for
+    /// night periods so no sun ever appears after dark.
     var sfSymbol: String {
         switch self {
         case .clear: return "sun.max.fill"
@@ -43,6 +45,26 @@ enum WeatherCondition: String, Codable, Sendable {
         case .thunderstorm: return "cloud.bolt.fill"
         case .fog: return "cloud.fog.fill"
         case .haze: return "sun.haze.fill"
+        case .windy: return "wind"
+        case .sleet: return "cloud.sleet.fill"
+        }
+    }
+
+    /// Night icon: the sun-bearing conditions swap to moon-based SF Symbols so
+    /// nothing shows a sun after dark; conditions with no celestial element
+    /// (cloudy, heavy precip, fog, wind, sleet) keep their neutral icon.
+    var nightSFSymbol: String {
+        switch self {
+        case .clear: return "moon.stars.fill"
+        case .partlyCloudy: return "cloud.moon.fill"
+        case .cloudy: return "cloud.fill"
+        case .rain: return "cloud.moon.rain.fill"
+        case .heavyRain: return "cloud.heavyrain.fill"
+        case .snow: return "cloud.snow.fill"
+        case .heavySnow: return "cloud.snow.fill"
+        case .thunderstorm: return "cloud.moon.bolt.fill"
+        case .fog: return "cloud.fog.fill"
+        case .haze: return "moon.haze.fill"
         case .windy: return "wind"
         case .sleet: return "cloud.sleet.fill"
         }
