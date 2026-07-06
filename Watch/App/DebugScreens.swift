@@ -5,6 +5,7 @@ import SwiftUI
 // driving (e.g. `simctl launch ... -debugScreenMap`). DEBUG builds only.
 enum DebugScreen {
     case map
+    case fullMap
     case alerts
     case particles
     case nightIcons
@@ -12,6 +13,7 @@ enum DebugScreen {
     static var requested: DebugScreen? {
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-debugScreenMap") { return .map }
+        if args.contains("-debugScreenFullMap") { return .fullMap }
         if args.contains("-debugScreenAlerts") { return .alerts }
         if args.contains("-debugScreenParticles") { return .particles }
         if args.contains("-debugScreenNightIcons") { return .nightIcons }
@@ -33,6 +35,12 @@ struct DebugScreenHost: View {
             switch screen {
             case .map:
                 MapPreviewPage(
+                    location: sampleLocation,
+                    savedLocations: [sampleLocation],
+                    selectedLayer: $layer
+                )
+            case .fullMap:
+                FullScreenMapView(
                     location: sampleLocation,
                     savedLocations: [sampleLocation],
                     selectedLayer: $layer

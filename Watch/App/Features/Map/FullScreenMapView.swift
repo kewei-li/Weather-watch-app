@@ -42,6 +42,7 @@ struct FullScreenMapView: View {
     let savedLocations: [SavedLocation]
     @Binding var selectedLayer: MapLayer
 
+    @Environment(\.dismiss) private var dismiss
     @State private var zoomDetent: Int
     @State private var crownValue: Double
     @State private var mapCenter: CLLocationCoordinate2D
@@ -80,6 +81,15 @@ struct FullScreenMapView: View {
             }
         }
         .navigationTitle("Map")
+        // The full-screen Map consumes drags for panning, which can swallow the
+        // system left-edge back swipe — so the default back chevron is hidden
+        // and replaced with an always-visible, map-consistent back button that
+        // reliably returns to the weather pages (the "main feed").
+        .navigationBarBackButtonHidden(true)
+        .overlay(alignment: .topLeading) {
+            backButton
+                .padding(Spacing.sm)
+        }
     }
 
     // MARK: - Interactive Map
@@ -189,6 +199,18 @@ struct FullScreenMapView: View {
     }
 
     // MARK: - Controls
+
+    private var backButton: some View {
+        Button {
+            dismiss()
+        } label: {
+            controlIcon("chevron.backward")
+        }
+        .buttonStyle(.plain)
+        .contentShape(Circle())
+        .accessibilityLabel(String(localized: "Back"))
+        .accessibilityHint(String(localized: "Returns to the weather pages"))
+    }
 
     private var layerMenuButton: some View {
         Button {
