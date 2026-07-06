@@ -5,6 +5,11 @@ struct OverviewPage: View {
     let weather: LocationWeather
     var alerts: [WeatherAlert] = []
     @Environment(PreferencesManager.self) private var preferences
+    /// Uniform height for the mini-strip weather icons so every column has the
+    /// same structure — otherwise SF Symbols' differing intrinsic heights make
+    /// the time and temperature rows sit at different levels across columns.
+    /// Scales with Dynamic Type so nothing clips at AX sizes.
+    @ScaledMetric(relativeTo: .caption) private var stripIconHeight: CGFloat = 20
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -88,13 +93,16 @@ struct OverviewPage: View {
     }
 
     private func hourlyStripRow(_ hours: [HourlyForecast]) -> some View {
-        HStack(spacing: Spacing.md) {
+        // .top alignment + a uniform icon-row height make the time row and the
+        // temperature row line up across every column.
+        HStack(alignment: .top, spacing: Spacing.md) {
             ForEach(hours) { hour in
                 VStack(spacing: Spacing.xs) {
                     Text(DateFormatting.hour(hour.date))
                         .typeScale(.micro)
                         .foregroundStyle(Palette.textTertiary)
                     WeatherIcon(symbolName: hour.condition.sfSymbol, size: .small)
+                        .frame(height: stripIconHeight)
                     Text(UnitFormatter.shared.formatTemperature(
                         hour.temperatureCelsius,
                         unit: preferences.temperatureUnit
