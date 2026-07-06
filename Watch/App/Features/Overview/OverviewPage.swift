@@ -22,6 +22,7 @@ struct OverviewPage: View {
                     highLowRow
                     HairlineDivider()
                     miniHourlyStrip
+                    DataTimestampFooter(weather.current.fetchedAt)
                 }
                 .padding(.leading, Spacing.pageLeading)
                 .padding(.trailing, Spacing.sm)
@@ -29,10 +30,14 @@ struct OverviewPage: View {
         }
     }
 
+    // The current city is what CHANGES when you swipe cities, so it must read as
+    // an unmistakable, confident label — .body weight in textPrimary — rather
+    // than the smallest, greyest element. Kept above the temperature and
+    // left-aligned; it stays clearly subordinate to the 54 pt temperature.
     private var locationHeader: some View {
         Text(location.displayName)
-            .typeScale(.caption)
-            .foregroundStyle(Palette.textSecondary)
+            .typeScale(.body)
+            .foregroundStyle(Palette.textPrimary)
             .monospacedDigit()
     }
 

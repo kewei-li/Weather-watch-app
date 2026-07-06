@@ -28,18 +28,31 @@ struct AlertBannerView: View {
     }
 
     private func bannerContent(for top: WeatherAlert) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(top.eventName)
-                .typeScale(.body)
-                .foregroundStyle(top.severity.onFillColor)
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            if sortedAlerts.count > 1 {
-                Text("1 of \(sortedAlerts.count)")
-                    .typeScale(.micro)
-                    .monospacedDigit()
+        HStack(spacing: Spacing.xs) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(top.eventName)
+                    .typeScale(.body)
                     .foregroundStyle(top.severity.onFillColor)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                if sortedAlerts.count > 1 {
+                    // Pure symbols/numbers — language-neutral, no catalog key.
+                    Text(verbatim: "1 / \(sortedAlerts.count)")
+                        .typeScale(.micro)
+                        .monospacedDigit()
+                        .foregroundStyle(top.severity.onFillColor)
+                }
             }
+
+            // Subtle trailing affordance: this banner is a NavigationLink, so a
+            // monoline chevron signals "tap to open". Colored with onFillColor to
+            // stay legible on the severity fill and within the two-token palette;
+            // .typeScale scales it with Dynamic Type. The banner already carries a
+            // combined accessibilityLabel + .isButton trait + hint, so hide this.
+            Image(systemName: "chevron.forward")
+                .typeScale(.caption)
+                .foregroundStyle(top.severity.onFillColor)
+                .accessibilityHidden(true)
         }
         .padding(.horizontal, Spacing.sm)
         .padding(.vertical, Spacing.xs)

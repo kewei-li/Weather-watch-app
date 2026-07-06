@@ -41,6 +41,10 @@ struct DailyPage: View {
                         }
                     }
                 }
+
+                DataTimestampFooter(weather.current.fetchedAt)
+                    .padding(.leading, Spacing.pageLeading)
+                    .padding(.top, Spacing.xs)
             }
         }
         .accessibilityLabel(accessibilitySummary)

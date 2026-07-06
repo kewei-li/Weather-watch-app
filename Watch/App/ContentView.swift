@@ -4,6 +4,7 @@ import SwiftUI
 struct ContentView: View {
     @Environment(PreferencesManager.self) private var preferences
     @Environment(\.modelContext) private var modelContext
+    @Environment(SyncCoordinator.self) private var syncCoordinator
     @State private var selectedLocationIndex = 0
     @State private var locations: [SavedLocation] = []
     @State private var weatherData: [UUID: LocationWeather] = [:]
@@ -11,6 +12,7 @@ struct ContentView: View {
     @State private var selectedMapLayer: MapLayer = .radar
     @State private var isLoading = true
     @State private var alertRefreshToken = UUID()
+    @State private var showAddLocation = false
 
     private let weatherService = WeatherService()
     private let locationStore = LocationStore()
@@ -31,14 +33,17 @@ struct ContentView: View {
             TabView {
                 overviewPage
                     .containerRelativeFrame(.vertical)
+                    .overlay(alignment: .top) { cityPageIndicator }
                     .accessibilityLabel(String(localized: "Overview"))
 
                 hourlyPage
                     .containerRelativeFrame(.vertical)
+                    .overlay(alignment: .top) { cityPageIndicator }
                     .accessibilityLabel(String(localized: "Hourly Forecast"))
 
                 dailyPage
                     .containerRelativeFrame(.vertical)
+                    .overlay(alignment: .top) { cityPageIndicator }
                     .accessibilityLabel(String(localized: "7-Day Forecast"))
 
                 mapPage
@@ -131,8 +136,39 @@ struct ContentView: View {
             Text("Add a location to see weather data")
                 .typeScale(.body)
                 .foregroundStyle(Palette.textSecondary)
+            Button {
+                showAddLocation = true
+            } label: {
+                HStack(spacing: Spacing.sm) {
+                    Image(systemName: "plus.circle")
+                        .foregroundStyle(Palette.textPrimary)
+                    Text("Add Location")
+                        .typeScale(.body)
+                        .foregroundStyle(Palette.textPrimary)
+                }
+            }
         }
         .padding(.leading, Spacing.pageLeading)
+        .sheet(isPresented: $showAddLocation) {
+            AddLocationView { newLocation in
+                await addLocation(newLocation)
+            }
+        }
+    }
+
+    /// Horizontal city indicator (discoverability affordance for the swipe =
+    /// switch-city interaction). Overlaid TOP-CENTER on the three weather content
+    /// pages only, and only with more than one saved city. Deliberately distinct
+    /// from the system `.verticalPage` dots on the right edge: a centered
+    /// horizontal row, current index emphasized. Non-interactive so it never
+    /// competes with the paging container or the horizontal swipe gesture
+    /// (PRD §5.1); the Locations list is the VoiceOver alternative (WCAG 2.5.1).
+    @ViewBuilder
+    private var cityPageIndicator: some View {
+        if locations.count > 1 {
+            CityPageIndicator(count: locations.count, currentIndex: selectedLocationIndex)
+                .padding(.top, Spacing.xxs)
+        }
     }
 
     // MARK: - Horizontal Swipe (city switching)
@@ -179,6 +215,20 @@ struct ContentView: View {
         isLoading = false
     }
 
+    /// Adds a city from the empty-state CTA, reusing the exact path
+    /// `LocationsPage` uses: persist, reload weather, then flag the local change
+    /// for sync. `loadData()` re-anchors `selectedLocationIndex` and populates
+    /// `weatherData`, so the newly added city renders immediately.
+    private func addLocation(_ location: SavedLocation) async {
+        do {
+            try locationStore.addLocation(location, context: modelContext)
+            await loadData()
+            syncCoordinator.notifyLocalChange(context: modelContext)
+        } catch {
+            // Location limit reached — handled in UI.
+        }
+    }
+
     private func refreshAlerts(for location: SavedLocation) async {
         // Generation token: loadData() and the city-switch onChange handler
         // can both be mid-flight for different cities at once. Whichever call
@@ -195,5 +245,29 @@ struct ContentView: View {
         if hadAlerts && fresh.isEmpty {
             AlertAccessibility.announceCleared()
         }
+    }
+}
+
+/// A slim, non-interactive horizontal row of dots — one per saved city — with
+/// the current index emphasized. Reads as HORIZONTAL (city axis) to distinguish
+/// it from the system's right-edge vertical page dots. Purely decorative: hidden
+/// from VoiceOver (the Locations list is the accessible equivalent) and passes
+/// all touches through so it never interferes with paging or the city-switch
+/// swipe gesture.
+private struct CityPageIndicator: View {
+    let count: Int
+    let currentIndex: Int
+
+    var body: some View {
+        HStack(spacing: Spacing.xs) {
+            ForEach(0..<count, id: \.self) { index in
+                let isCurrent = index == currentIndex
+                Circle()
+                    .fill(isCurrent ? Palette.textPrimary : Palette.textTertiary)
+                    .frame(width: isCurrent ? 5 : 4, height: isCurrent ? 5 : 4)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }

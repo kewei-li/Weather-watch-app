@@ -57,6 +57,7 @@
 		D150C881FCF63EA0F6825CE4 /* WeatherAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6017D143269B011F3C4099 /* WeatherAlert.swift */; };
 		D3BDC381D71533B5491ACF76 /* TypeScale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59B909B5A94767D9ABA72996 /* TypeScale.swift */; };
 		D79988D80A08760DD07F6447 /* OverviewPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 555DE2A84AD8DBB9F2A7B859 /* OverviewPage.swift */; };
+		DE39080C7013A246C8D10393 /* DataTimestampFooter.swift in Sources */ = {isa = PBXBuildFile; fileRef = E682DE1F7B550E9A1C390DBA /* DataTimestampFooter.swift */; };
 		DE3AC61BA573D7E0B89066CC /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70EB02BB4C518BD38E64DAC3 /* WeatherService.swift */; };
 		DF331A367C16B64544C10F8A /* PreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC29DBA8E3F23117EACA5FA /* PreferencesManager.swift */; };
 		E62616EB063409C2E03249B6 /* SyncModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D1DEEFF44E4B62B1150FD3 /* SyncModels.swift */; };
@@ -160,6 +161,7 @@
 		D8CBD09E173175E8F8AB5D57 /* SyncTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncTransport.swift; sourceTree = "<group>"; };
 		DE6017D143269B011F3C4099 /* WeatherAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherAlert.swift; sourceTree = "<group>"; };
 		E1B65BECF3DF6055981347AC /* Entitlements.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entitlements.swift; sourceTree = "<group>"; };
+		E682DE1F7B550E9A1C390DBA /* DataTimestampFooter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataTimestampFooter.swift; sourceTree = "<group>"; };
 		F6EF04661F472CC1884DF3D4 /* AlertBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertBannerView.swift; sourceTree = "<group>"; };
 		F73AA38F3A662E83853D5A6B /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -346,6 +348,7 @@
 			isa = PBXGroup;
 			children = (
 				0A27AB2A9AB3AF131D9BD6C3 /* Components.swift */,
+				E682DE1F7B550E9A1C390DBA /* DataTimestampFooter.swift */,
 				703DF2E022AE7463A3A2ACAC /* DateFormatting.swift */,
 				455738D84ADACCCB3B031F18 /* Palette.swift */,
 				95DF1C91886BA7C9C84C6560 /* ParticleEngine.swift */,
@@ -537,6 +540,7 @@
 				29CE733E3C2064FF1449B13C /* Components.swift in Sources */,
 				6883C20C045DD78893C51FA3 /* ContentView.swift in Sources */,
 				0B09FEA181774376F8AC448A /* DailyPage.swift in Sources */,
+				DE39080C7013A246C8D10393 /* DataTimestampFooter.swift in Sources */,
 				5EE82F6BDFF87C3BED3E3AE6 /* DateFormatting.swift in Sources */,
 				0435A00E0B444DC07E158144 /* DayDetailView.swift in Sources */,
 				6857EEC52D11E216CCC5306F /* DebugScreens.swift in Sources */,

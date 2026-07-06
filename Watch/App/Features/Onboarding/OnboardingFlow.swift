@@ -102,7 +102,7 @@ struct WelcomeStep: View {
                 .typeScale(.title)
                 .foregroundStyle(Palette.textPrimary)
 
-            Text("Fast, accurate weather on your wrist.")
+            Text("Your day\u{2019}s weather, the moment you look.")
                 .typeScale(.body)
                 .foregroundStyle(Palette.textSecondary)
 
@@ -290,6 +290,10 @@ struct CompleteStep: View {
                 .foregroundStyle(Palette.textPrimary)
 
             Text("Turn the Digital Crown to explore hourly and daily forecasts.")
+                .typeScale(.caption)
+                .foregroundStyle(Palette.textSecondary)
+
+            Text("Swipe left or right to switch cities.")
                 .typeScale(.caption)
                 .foregroundStyle(Palette.textSecondary)
 

@@ -40,6 +40,10 @@ struct HourlyPage: View {
                     premiumUpsell
                         .padding(.leading, Spacing.pageLeading)
                 }
+
+                DataTimestampFooter(weather.current.fetchedAt)
+                    .padding(.leading, Spacing.pageLeading)
+                    .padding(.top, Spacing.xs)
             }
         }
     }
@@ -155,6 +159,7 @@ struct HourlyRow: View {
     @State private var isExpanded = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .caption) private var dropIconSize: CGFloat = 8
+    @ScaledMetric(relativeTo: .caption) private var chevronSize: CGFloat = 9
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -209,6 +214,16 @@ struct HourlyRow: View {
             if hour.precipitationProbability > 0.05 {
                 precipBadge
             }
+
+            // Subtle expand affordance: signals the row opens to reveal
+            // feels-like / precip / wind. Rotates to point up when expanded
+            // (animated alongside the isExpanded toggle). The row's combined
+            // a11y element already exposes the button, so hide this from VoiceOver.
+            Image(systemName: "chevron.down")
+                .font(.system(size: chevronSize, weight: .medium))
+                .foregroundStyle(Palette.textTertiary)
+                .rotationEffect(.degrees(isExpanded ? 180 : 0))
+                .accessibilityHidden(true)
         }
     }
 

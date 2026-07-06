@@ -45,12 +45,40 @@ enum MapLayer: String, CaseIterable, Identifiable, Sendable {
     /// Legend labels for the layer's color ramp (PRD §6.6 acceptance:
     /// every layer ships with a legend explaining the color band).
     var legendLabels: [String] {
+        // Disambiguated explicit keys: a bare "Light" would collide with the
+        // theme key "Light" ("浅色"), so every band uses a layer-scoped key.
+        // uv and pollen share the "legend.level.*" keys — identical en AND zh.
         switch self {
-        case .radar: return ["Light", "Moderate", "Heavy"]
-        case .temperature: return ["Cold", "Mild", "Hot"]
-        case .uv: return ["Low", "Moderate", "High"]
-        case .aqi: return ["Good", "Moderate", "Unhealthy"]
-        case .pollen: return ["Low", "Moderate", "High"]
+        case .radar:
+            return [
+                String(localized: "legend.precip.light", defaultValue: "Light"),
+                String(localized: "legend.precip.moderate", defaultValue: "Moderate"),
+                String(localized: "legend.precip.heavy", defaultValue: "Heavy")
+            ]
+        case .temperature:
+            return [
+                String(localized: "legend.temp.cold", defaultValue: "Cold"),
+                String(localized: "legend.temp.mild", defaultValue: "Mild"),
+                String(localized: "legend.temp.hot", defaultValue: "Hot")
+            ]
+        case .uv:
+            return [
+                String(localized: "legend.level.low", defaultValue: "Low"),
+                String(localized: "legend.level.moderate", defaultValue: "Moderate"),
+                String(localized: "legend.level.high", defaultValue: "High")
+            ]
+        case .aqi:
+            return [
+                String(localized: "legend.aqi.good", defaultValue: "Good"),
+                String(localized: "legend.aqi.moderate", defaultValue: "Moderate"),
+                String(localized: "legend.aqi.unhealthy", defaultValue: "Unhealthy")
+            ]
+        case .pollen:
+            return [
+                String(localized: "legend.level.low", defaultValue: "Low"),
+                String(localized: "legend.level.moderate", defaultValue: "Moderate"),
+                String(localized: "legend.level.high", defaultValue: "High")
+            ]
         }
     }
 
